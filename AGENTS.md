@@ -41,10 +41,11 @@ negocio y su tema (variables CSS). Si un producto necesita CSS para armar una pa
 | Vitest | Comportamiento. Cualquier aviso de React por consola es un error |
 | `publint` y `attw` | Que el paquete se importe bien, con sus tipos |
 | Uso parcial | Que importar un componente no arrastre a los demás. No hay límite de peso: la librería puede crecer |
-| ux-sim | En un navegador real: axe, teclado, foco, 320 px, espaciado de texto, contenido pegado a los bordes, movimiento y estados, en claro y oscuro, celular y escritorio |
+| ux-sim | En los motores de Chrome, Safari y Firefox: axe, teclado, foco, 320 px, espaciado de texto, contenido pegado a los bordes, movimiento y estados, en claro y oscuro, celular y escritorio |
 
-Lo que ningún control cubre: lector de pantalla real (VoiceOver, NVDA), Safari y Firefox, y criterio humano sobre los
-textos. Antes de una versión mayor se revisa a mano.
+Aparte, `npm run ux:voz` recorre el catálogo con VoiceOver y guarda lo que dice en `ux-report/voiceover.md`. Se corre
+antes de cada versión y lo lee una persona. Lo que ningún control cubre: NVDA en Windows, un iPhone real y el criterio
+humano sobre los textos. Antes de una versión mayor se revisa a mano.
 
 ## Versiones
 

@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Footer, NavBar, SideNav } from "../src";
+import { BackBar, Footer, NavBar, SideNav } from "../src";
 import { HomeIcon } from "../src/icons";
 
 afterEach(() => {
@@ -91,4 +91,10 @@ describe("Footer", () => {
 it("NavBar sin opciones no muestra un menú vacío", () => {
   render(<NavBar brand="Marca" />);
   expect(screen.queryByRole("navigation")).toBeNull();
+});
+
+it("BackBar vuelve a donde se indica y es una región con nombre", () => {
+  render(<BackBar href="/tienda" label="Volver a la tienda" message="Terminando la compra">Volver</BackBar>);
+  const bar = within(screen.getByRole("navigation", { name: "Volver a la tienda" }));
+  expect(bar.getByRole("link", { name: "Volver" }).getAttribute("href")).toBe("/tienda");
 });

@@ -1,4 +1,4 @@
-import { Accordion, Badge, ButtonGroup, Card, CardHeader, Container, Footer, Grid, LinkButton, NavBar, PageHeader, SchemeToggle, Section, SkipLink, Stack, TagList, Timeline, TimelineItem } from "../../src";
+import { Accordion, BackBar, Badge, ButtonGroup, Card, CardHeader, Container, Footer, Grid, LinkButton, NavBar, PageHeader, SchemeToggle, Section, SkipLink, Stack, TagList, Timeline, TimelineItem } from "../../src";
 import { ArrowRightIcon, BookIcon, CheckIcon, GitHubIcon, LinkedInIcon, MailIcon, SchoolIcon } from "../../src/icons";
 import { mount } from "./mount";
 
@@ -7,6 +7,9 @@ const BENEFITS = ["Diseño a medida", "Rápida en el celular", "Fácil de actual
 mount(
   <>
     <SkipLink />
+      <BackBar href="/" label="Volver al catálogo" message="Estás viendo una web de ejemplo">
+        Volver a neutro-ui
+      </BackBar>
       <NavBar
         sticky
         brand="Estudio Ejemplo"

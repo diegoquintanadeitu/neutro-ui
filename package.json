@@ -53,6 +53,7 @@
     "check:package": "node scripts/check-package.mjs",
     "validate": "npm run lint && npm test && npm run build && npm run check:package",
     "ux": "node scripts/ux.mjs",
+    "ux:voz": "node scripts/ux.mjs escuchar",
     "check": "npm run validate && npm run ux",
     "prepare": "git config core.hooksPath .githooks || true",
     "prepublishOnly": "npm run check"

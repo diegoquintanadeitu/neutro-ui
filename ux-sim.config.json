@@ -21,6 +21,7 @@
     { "name": "calendario de período abierto", "page": "/", "click": "#daterangepicker .nu-date-parts > button" },
     { "name": "panel lateral abierto", "page": "/", "click": "#drawer .nu-stack > .nu-btn" }
   ],
+  "browsers": ["chromium", "webkit", "firefox"],
   "network": "wifi",
   "thresholds": { "maxNavItems": 100 },
   "colorSchemes": ["light", "dark"],

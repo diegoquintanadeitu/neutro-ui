@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { Avatar, Badge, Button, Card, CardHeader, ConfirmDialog, CopyField, Dialog, EmptyState, Grid, Menu, NavBar, PageHeader, Progress, SchemeToggle, Select, SidebarLayout, SideNav, SkipLink, Stack, Stat, Switch, Table, TextField, Timeline, TimelineItem, ToastProvider, ToggleGroup, useToast } from "../../src";
+import { Avatar, BackBar, Badge, Button, Card, CardHeader, ConfirmDialog, CopyField, Dialog, EmptyState, Grid, Menu, NavBar, PageHeader, Progress, SchemeToggle, Select, SidebarLayout, SideNav, SkipLink, Stack, Stat, Switch, Table, TextField, Timeline, TimelineItem, ToastProvider, ToggleGroup, useToast } from "../../src";
 import { CopyIcon, GlobeIcon, HomeIcon, LogOutIcon, MailIcon, MoreIcon, PlusIcon, SettingsIcon, TrashIcon, UserIcon, UsersIcon } from "../../src/icons";
 import { mount } from "./mount";
 
@@ -261,6 +261,9 @@ function Panel() {
   return (
     <>
       <SkipLink />
+      <BackBar href="/" label="Volver al catálogo" message="Estás viendo un panel de ejemplo">
+        Volver a neutro-ui
+      </BackBar>
       <NavBar
         sticky
         width="full"

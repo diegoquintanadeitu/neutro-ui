@@ -7,6 +7,8 @@ import type { IconProps } from "./components/Icon.js";
 type Props = Omit<IconProps, "children">;
 const make = (paths: ReactNode) => (props: Props) => <Icon {...props}>{paths}</Icon>;
 
+/** Volver. */
+export const ArrowLeftIcon = /* @__PURE__ */ make(<path d="M19 12H5M11 6l-6 6 6 6" />);
 /** Avanzar o ir a otra parte del sitio. */
 export const ArrowRightIcon = /* @__PURE__ */ make(<path d="M5 12h14M13 6l6 6-6 6" />);
 /** Sale del sitio o abre otra pestaña. */

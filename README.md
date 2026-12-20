@@ -43,7 +43,7 @@ import "neutro-ui/styles.css";
   `CodeBlock`
 - **Avisos y espera:** `Alert` · `ToastProvider` y `useToast` · `Dialog` · `ConfirmDialog` · `Drawer` · `Tooltip` ·
   `EmptyState` · `Loading` · `Progress` · `Skeleton`
-- **Navegación:** `NavBar` · `SideNav` · `Breadcrumbs` · `Pagination` · `Stepper` · `Footer` · `SkipLink`
+- **Navegación:** `NavBar` · `BackBar` · `SideNav` · `Breadcrumbs` · `Pagination` · `Stepper` · `Footer` · `SkipLink`
 - **Otros:** `SchemeToggle` · `VisuallyHidden`
 - **Íconos**, en `neutro-ui/icons`, uno por export; con `Icon` se arman los propios:
 
@@ -83,7 +83,8 @@ npm run dev
 | Comando | Qué hace |
 |---|---|
 | `npm run validate` | Lint con reglas de accesibilidad, tests, build y validación del paquete |
-| `npm run ux` | Audita el catálogo compilado con ux-sim, en claro y oscuro, celular y escritorio, con menús y ventanas abiertos |
+| `npm run ux` | Audita el catálogo compilado con ux-sim, en los motores de Chrome, Safari y Firefox, en claro y oscuro, celular y escritorio, con menús y ventanas abiertos |
+| `npm run ux:voz` | Recorre el catálogo con VoiceOver y guarda lo que dice. Solo en Mac; los permisos están en el README de ux-sim |
 | `npm run check` | Los dos anteriores. Corre solo antes de cada `git push` y de `npm publish` |
 
 `npm run ux` necesita el repo `ux-sim` al lado de este, o su carpeta en `UX_SIM_DIR`. No pasa si hay algún problema

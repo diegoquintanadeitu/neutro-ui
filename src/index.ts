@@ -46,6 +46,8 @@ export type { HeadingLevel, Tone } from "./components/types.js";
 export { VisuallyHidden } from "./components/VisuallyHidden.js";
 
 // ── Compuestos: armados con piezas de la base ──
+export { BackBar } from "./patterns/BackBar.js";
+export type { BackBarProps } from "./patterns/BackBar.js";
 export { Breadcrumbs } from "./patterns/Breadcrumbs.js";
 export { ConfirmDialog } from "./patterns/ConfirmDialog.js";
 export type { ConfirmDialogProps } from "./patterns/ConfirmDialog.js";
