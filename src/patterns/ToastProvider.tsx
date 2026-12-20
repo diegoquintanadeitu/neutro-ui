@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Button } from "../components/Button.js";
 import type { Tone } from "../components/types.js";
 import { CloseIcon } from "../icons.js";
@@ -27,15 +27,29 @@ function Toast({ toast, onClose, closeLabel }: { toast: ToastItem; onClose: (id:
   const { id, message, tone = "neutral", action } = toast;
   const duration = toast.duration !== undefined ? toast.duration : action || tone === "bad" ? null : 6000;
   const [paused, setPaused] = useState(false);
+  // Lo que falta: al pausar se guarda y al seguir no vuelve a empezar, igual que el anillo que lo muestra.
+  const left = useRef(duration ?? 0);
   useEffect(() => {
     if (duration === null || paused) return;
-    const timer = setTimeout(() => onClose(id), duration);
-    return () => clearTimeout(timer);
+    const started = Date.now();
+    const timer = setTimeout(() => onClose(id), left.current);
+    return () => {
+      clearTimeout(timer);
+      left.current -= Date.now() - started;
+    };
   }, [duration, paused, id, onClose]);
   return (
     // Mientras se lee con el mouse o el foco encima no se va (WCAG 2.2.1).
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
-    <li className="nu-toast" data-tone={tone} onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+    <li
+      className="nu-toast"
+      data-tone={tone}
+      data-paused={paused ? "" : undefined}
+      style={duration === null ? undefined : ({ "--toast-time": `${duration}ms` } as CSSProperties)}
+      onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} 
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       <span>{message}</span>
       {action && (
         <Button
@@ -48,7 +62,8 @@ function Toast({ toast, onClose, closeLabel }: { toast: ToastItem; onClose: (id:
           {action.label}
         </Button>
       )}
-      <Button size="sm" variant="ghost" iconOnly aria-label={closeLabel} onClick={() => onClose(id)}>
+      {/* Si se va solo, un anillo alrededor de la cruz descuenta el tiempo que le queda. */}
+      <Button size="sm" variant="ghost" iconOnly aria-label={closeLabel} className="nu-toast-close" onClick={() => onClose(id)}>
         <CloseIcon />
       </Button>
     </li>

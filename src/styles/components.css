@@ -1322,6 +1322,24 @@ textarea.nu-input {
 .nu-toast > span {
   flex: 1;
 }
+/* Cuenta regresiva: un anillo que se vacía alrededor de la cruz y se detiene mientras se lee el aviso. */
+@property --toast-left {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+.nu-toast-close {
+  position: relative;
+}
+[style*="--toast-time"] > .nu-toast-close::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: conic-gradient(currentColor var(--toast-left), transparent 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black calc(100% - 2px));
+  pointer-events: none;
+}
 
 /* ── Drawer ── */
 .nu-dialog[data-side] {
@@ -1571,6 +1589,12 @@ div.nu-divider::after {
   .nu-skeleton > span {
     animation: nu-pulse 1.6s ease-in-out infinite;
   }
+  [style*="--toast-time"] > .nu-toast-close::before {
+    animation: nu-countdown var(--toast-time) linear forwards;
+  }
+  [data-paused] > .nu-toast-close::before {
+    animation-play-state: paused;
+  }
   .nu-popup,
   .nu-toast,
   .nu-error,
@@ -1645,6 +1669,11 @@ div.nu-divider::after {
   from {
     opacity: 0;
     translate: 0 -0.25rem;
+  }
+}
+@keyframes nu-countdown {
+  to {
+    --toast-left: 0%;
   }
 }
 @keyframes nu-pulse {

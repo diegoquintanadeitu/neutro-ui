@@ -145,6 +145,21 @@ describe("avisos", () => {
     expect(screen.queryByText("Guardado")).toBeNull();
   });
 
+  it("al seguir después de una pausa, descuenta solo lo que faltaba", () => {
+    vi.useFakeTimers();
+    show({ message: "Copiado", duration: 6000 });
+    const item = screen.getByText("Copiado").closest("li")!;
+    pass(4000);
+    fireEvent.pointerEnter(item);
+    expect(item.hasAttribute("data-paused")).toBe(true);
+    pass(10000);
+    fireEvent.pointerLeave(item);
+    pass(1900);
+    expect(screen.queryByText("Copiado")).toBeTruthy();
+    pass(200);
+    expect(screen.queryByText("Copiado")).toBeNull();
+  });
+
   it("los errores interrumpen y quedan; los que tienen acción también quedan", () => {
     vi.useFakeTimers();
     show({ tone: "bad", message: "Falló" });
