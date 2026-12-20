@@ -1,0 +1,3 @@
+#!/bin/sh
+# Nada se sube sin pasar lint, tests, build y ux-sim. En una urgencia: git push --no-verify.
+exec npm run check

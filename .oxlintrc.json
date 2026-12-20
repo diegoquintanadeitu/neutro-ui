@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "jsx-a11y", "typescript", "import", "unicorn", "oxc"],
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": "off",
+    "unicorn/no-array-sort": "off",
+    "unicorn/consistent-function-scoping": "off",
+    // Safari deja de anunciar una lista cuando el CSS le saca las viñetas: role="list" se lo devuelve.
+    "jsx-a11y/no-redundant-roles": ["error", { "ul": ["list"], "ol": ["list"] }],
+    // Lo que se desplaza tiene que recibir foco para recorrerlo con las flechas (WCAG 2.1.1).
+    "jsx-a11y/no-noninteractive-tabindex": ["error", { "roles": ["region"], "tags": [] }],
+    // Sugerencia de estilo: <output> o <section> no siempre se anuncian igual que role="status" o "region".
+    "jsx-a11y/prefer-tag-over-role": "off"
+  },
+  "ignorePatterns": ["dist", "dist-demo", "ux-report"]
+}

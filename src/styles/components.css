@@ -1,0 +1,972 @@
+/* neutro-ui: componentes. Una clase por componente; variantes y estados van en atributos (data-*, aria-*).
+   Solo usan tokens; un test controla que no haya colores ni fuentes a mano. */
+
+.nu-root {
+  margin: 0;
+  background: var(--nu-bg);
+  color: var(--nu-text);
+  font-family: var(--nu-font-body);
+  font-size: var(--nu-text-md);
+  line-height: var(--nu-line-height);
+}
+
+:where([class^="nu-"], [class*=" nu-"]),
+:where([class^="nu-"], [class*=" nu-"])::before {
+  box-sizing: border-box;
+}
+
+.nu-icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+}
+.nu-icon[data-size="sm"] {
+  width: 1em;
+  height: 1em;
+}
+.nu-icon[data-size="lg"] {
+  width: 1.75em;
+  height: 1.75em;
+}
+
+/* Foco visible e igual en todo lo que se puede usar con el teclado. */
+:is(.nu-btn, .nu-link, .nu-input, .nu-choice input, .nu-acc-button, .nu-nav a, .nu-skip, .nu-table, .nu-code):focus-visible {
+  outline: var(--nu-focus-width) solid var(--nu-focus);
+  outline-offset: var(--nu-focus-offset);
+}
+
+.nu-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Títulos ── */
+.nu-heading {
+  margin: 0;
+  color: var(--nu-text);
+  font-family: var(--nu-font-heading);
+  font-weight: var(--nu-weight-heading);
+  letter-spacing: var(--nu-tracking-heading);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.nu-heading[data-size="sm"] {
+  font-size: var(--nu-text-lg);
+}
+.nu-heading[data-size="md"] {
+  font-size: var(--nu-text-xl);
+}
+.nu-heading[data-size="lg"] {
+  font-size: var(--nu-text-2xl);
+}
+.nu-heading[data-size="xl"] {
+  font-size: var(--nu-text-3xl);
+}
+
+/* ── Container, Stack y Grid ── */
+.nu-container {
+  width: 100%;
+  max-width: calc(var(--nu-max-width) + var(--nu-space-4) * 2);
+  margin-inline: auto;
+  padding-inline: var(--nu-space-4);
+}
+.nu-container[data-width="text"] {
+  max-width: calc(var(--nu-measure) + var(--nu-space-4) * 2);
+}
+.nu-container:focus {
+  outline: none;
+}
+.nu-stack {
+  display: flex;
+  flex-direction: column;
+}
+.nu-stack[data-direction="row"] {
+  flex-flow: row wrap;
+  align-items: center;
+}
+.nu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column, 17rem)), 1fr));
+}
+.nu-grid[data-columns="sm"] {
+  --column: 12rem;
+}
+.nu-grid[data-columns="lg"] {
+  --column: 24rem;
+}
+:is(.nu-stack, .nu-grid) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:is(.nu-stack, .nu-grid) > :where(p, ul, ol, pre) {
+  margin: 0;
+}
+[data-gap="1"]:is(.nu-stack, .nu-grid) {
+  gap: var(--nu-space-1);
+}
+[data-gap="2"]:is(.nu-stack, .nu-grid) {
+  gap: var(--nu-space-2);
+}
+[data-gap="3"]:is(.nu-stack, .nu-grid) {
+  gap: var(--nu-space-3);
+}
+[data-gap="4"]:is(.nu-stack, .nu-grid) {
+  gap: var(--nu-space-4);
+}
+[data-gap="5"]:is(.nu-stack, .nu-grid) {
+  gap: var(--nu-space-5);
+}
+[data-gap="6"]:is(.nu-stack, .nu-grid) {
+  gap: var(--nu-space-6);
+}
+[data-gap="7"]:is(.nu-stack, .nu-grid) {
+  gap: var(--nu-space-7);
+}
+[data-gap="8"]:is(.nu-stack, .nu-grid) {
+  gap: var(--nu-space-8);
+}
+[data-gap="9"]:is(.nu-stack, .nu-grid) {
+  gap: var(--nu-space-9);
+}
+.nu-stack[data-align="start"] {
+  align-items: flex-start;
+}
+.nu-stack[data-align="center"] {
+  align-items: center;
+}
+.nu-stack[data-align="end"] {
+  align-items: flex-end;
+}
+.nu-stack[data-align="baseline"] {
+  align-items: baseline;
+}
+.nu-stack[data-justify="center"] {
+  justify-content: center;
+}
+.nu-stack[data-justify="end"] {
+  justify-content: flex-end;
+}
+.nu-stack[data-justify="between"] {
+  justify-content: space-between;
+}
+
+/* ── SkipLink ── */
+.nu-skip {
+  position: absolute;
+  top: var(--nu-space-2);
+  left: var(--nu-space-2);
+  z-index: var(--nu-z-skip);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--nu-target);
+  padding: 0 var(--nu-space-4);
+  background: var(--nu-primary);
+  color: var(--nu-on-primary);
+  border-radius: var(--nu-radius);
+  font-weight: var(--nu-weight-medium);
+}
+.nu-skip:not(:focus) {
+  width: 1px;
+  min-height: 0;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Button y LinkButton ── */
+.nu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nu-space-2);
+  min-height: var(--nu-target);
+  min-width: var(--nu-target);
+  padding: var(--nu-space-2) var(--nu-space-5);
+  border: var(--nu-border-width) solid var(--nu-border-control);
+  border-radius: var(--nu-radius);
+  background: var(--nu-button-bg);
+  box-shadow: var(--nu-shadow-button);
+  color: var(--nu-button-text);
+  font: inherit;
+  font-weight: var(--nu-button-weight);
+  text-transform: var(--nu-button-transform);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nu-btn:hover {
+  border-color: var(--nu-text);
+}
+.nu-btn[data-variant="primary"] {
+  border-color: var(--nu-primary);
+  background: var(--nu-primary);
+  color: var(--nu-on-primary);
+}
+.nu-btn[data-variant="primary"]:hover {
+  text-decoration: underline;
+}
+.nu-btn[data-variant="danger"] {
+  border-color: var(--nu-danger);
+  background: var(--nu-danger);
+  color: var(--nu-on-danger);
+}
+.nu-btn[data-variant="ghost"] {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+}
+.nu-btn:is([data-variant="danger"], [data-variant="ghost"]):hover {
+  text-decoration: underline;
+}
+.nu-btn[aria-pressed="true"] {
+  border-color: var(--nu-text);
+  background: var(--nu-text);
+  color: var(--nu-bg);
+}
+@media (pointer: fine) {
+  .nu-btn[data-size="sm"] {
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    padding: var(--nu-space-1) var(--nu-space-3);
+    font-size: var(--nu-text-sm);
+  }
+}
+.nu-btn[data-size="lg"] {
+  padding: var(--nu-space-3) var(--nu-space-6);
+  font-size: var(--nu-text-lg);
+}
+/* Solo un ícono: cuadrado. */
+.nu-btn[data-icon-only] {
+  padding: var(--nu-space-2);
+}
+.nu-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.nu-btn[aria-busy="true"] {
+  cursor: progress;
+}
+.nu-spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+
+/* ── Link ── */
+.nu-link {
+  color: var(--nu-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.nu-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ── Card ── */
+.nu-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nu-space-3);
+  min-width: 0;
+  padding: var(--nu-space-5);
+  border: var(--nu-border-width) solid var(--nu-border);
+  border-radius: var(--nu-radius-card);
+  box-shadow: var(--nu-shadow);
+  background: var(--nu-surface);
+  color: var(--nu-text);
+}
+.nu-card > :where(p, ul, ol) {
+  margin: 0;
+}
+.nu-card-header {
+  display: grid;
+  gap: var(--nu-space-2);
+}
+.nu-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nu-space-2);
+  margin: 0;
+  color: var(--nu-muted);
+  font-family: var(--nu-font-data);
+  font-size: var(--nu-text-sm);
+}
+
+/* ── Badge ── */
+.nu-badge {
+  display: inline-block;
+  padding: var(--nu-space-1) var(--nu-space-2);
+  /* Transparente: en modo de alto contraste el sistema lo pinta y la etiqueta no pierde su forma. */
+  border: 1px solid transparent;
+  border-radius: var(--nu-radius-badge);
+  font-size: var(--nu-text-sm);
+  font-family: var(--nu-font-data);
+  letter-spacing: var(--nu-badge-tracking);
+  line-height: 1.2;
+  text-transform: var(--nu-badge-transform);
+}
+[data-tone="neutral"]:is(.nu-badge, .nu-alert) {
+  background: var(--nu-surface-2);
+  color: var(--nu-muted);
+}
+[data-tone="accent"]:is(.nu-badge, .nu-alert) {
+  background: var(--nu-accent-bg);
+  color: var(--nu-accent);
+}
+[data-tone="ok"]:is(.nu-badge, .nu-alert) {
+  background: var(--nu-ok-bg);
+  color: var(--nu-ok);
+}
+[data-tone="warn"]:is(.nu-badge, .nu-alert) {
+  background: var(--nu-warn-bg);
+  color: var(--nu-warn);
+}
+[data-tone="bad"]:is(.nu-badge, .nu-alert) {
+  background: var(--nu-bad-bg);
+  color: var(--nu-bad);
+}
+
+/* ── TagList ── */
+.nu-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nu-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nu-tags > li {
+  padding: var(--nu-space-1) var(--nu-space-3);
+  border: var(--nu-border-width) solid var(--nu-border);
+  border-radius: var(--nu-radius-badge);
+  font-family: var(--nu-font-data);
+  font-size: var(--nu-text-sm);
+}
+
+/* ── Alert ── */
+.nu-alert {
+  display: grid;
+  gap: var(--nu-space-1);
+  padding: var(--nu-space-3) var(--nu-space-4);
+  border: var(--nu-border-width) solid currentColor;
+  border-radius: var(--nu-radius);
+}
+.nu-alert > p {
+  margin: 0;
+}
+.nu-alert-title {
+  font-weight: var(--nu-weight-medium);
+}
+
+/* ── Accordion ── */
+.nu-acc {
+  border-bottom: var(--nu-border-width) solid var(--nu-border);
+}
+.nu-acc-button {
+  display: flex;
+  width: 100%;
+  min-height: var(--nu-target);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nu-space-4);
+  padding: var(--nu-space-4) var(--nu-space-1);
+  border: 0;
+  border-radius: var(--nu-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--nu-text-lg);
+  text-align: start;
+  cursor: pointer;
+}
+.nu-acc-button:hover {
+  color: var(--nu-accent);
+}
+.nu-acc-button[aria-expanded="true"] > .nu-icon {
+  transform: rotate(180deg);
+}
+.nu-acc-panel {
+  padding: 0 var(--nu-space-1) var(--nu-space-5);
+}
+/* `hidden` sigue ocultando el panel aunque la página le dé otro display. */
+.nu-acc-panel[hidden] {
+  display: none;
+}
+.nu-acc-panel > :first-child {
+  margin-top: 0;
+}
+.nu-acc-panel > :last-child {
+  margin-bottom: 0;
+}
+
+/* ── Timeline ── */
+.nu-timeline {
+  position: relative;
+  display: grid;
+  gap: var(--nu-space-5);
+  margin: 0;
+  padding: 0;
+  padding-inline-start: var(--nu-space-6);
+  list-style: none;
+}
+.nu-timeline::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--nu-space-2);
+  inset-inline-start: calc(0.4rem - 1px);
+  width: 2px;
+  background: var(--nu-border);
+}
+.nu-timeline-item {
+  position: relative;
+  display: grid;
+  gap: var(--nu-space-1);
+}
+.nu-timeline-item::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.3rem;
+  inset-inline-start: calc(var(--nu-space-6) * -1);
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--nu-accent);
+  border-radius: 50%;
+  background: var(--nu-surface);
+}
+.nu-timeline-item:first-child::before {
+  background: var(--nu-accent);
+}
+.nu-timeline-item p {
+  margin: 0;
+}
+.nu-timeline-period {
+  color: var(--nu-muted);
+  font-family: var(--nu-font-data);
+  font-size: var(--nu-text-sm);
+}
+
+/* ── Section ── */
+.nu-section {
+  padding-block: var(--nu-space-section);
+  border-top: var(--nu-border-width) solid var(--nu-border);
+}
+.nu-section-lead {
+  max-width: var(--nu-measure);
+  margin: var(--nu-space-3) 0 var(--nu-space-6);
+  color: var(--nu-muted);
+}
+.nu-section > .nu-heading:not(:has(+ .nu-section-lead)) {
+  margin-bottom: var(--nu-space-6);
+}
+
+/* ── Campos de formulario ── */
+.nu-field {
+  display: grid;
+  gap: var(--nu-space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.nu-label {
+  padding: 0;
+  font-weight: var(--nu-weight-medium);
+}
+.nu-hint {
+  color: var(--nu-muted);
+  font-size: var(--nu-text-sm);
+  font-weight: 400;
+}
+.nu-input {
+  width: 100%;
+  min-height: var(--nu-target);
+  padding: var(--nu-space-2) var(--nu-space-3);
+  border: var(--nu-border-width) solid var(--nu-border-control);
+  border-radius: var(--nu-radius);
+  background: var(--nu-surface);
+  color: var(--nu-text);
+  /* 1rem como mínimo: con menos, iOS acerca la pantalla al enfocar el campo. */
+  font: inherit;
+}
+textarea.nu-input {
+  resize: vertical;
+  field-sizing: content;
+  min-height: calc(var(--nu-target) * 2);
+}
+.nu-select {
+  position: relative;
+}
+.nu-select > select:not([multiple]) {
+  appearance: none;
+  padding-inline-end: calc(var(--nu-space-3) * 2 + 1.25em);
+  text-overflow: ellipsis;
+}
+/* Los clics pasan al campo, que abre la lista. */
+.nu-select > .nu-icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--nu-space-3);
+  margin-block: auto;
+  pointer-events: none;
+}
+.nu-select:has(select:disabled) > .nu-icon {
+  opacity: 0.6;
+}
+.nu-input[aria-invalid="true"] {
+  border-color: var(--nu-bad);
+  box-shadow: inset 0 0 0 1px var(--nu-bad);
+}
+.nu-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.nu-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--nu-space-3);
+  min-height: var(--nu-target);
+  cursor: pointer;
+}
+.nu-choice input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--nu-accent);
+}
+.nu-choice:has(input:disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.nu-error {
+  margin: 0;
+  color: var(--nu-bad);
+  font-size: var(--nu-text-sm);
+  font-weight: var(--nu-weight-medium);
+}
+.nu-copy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nu-space-2);
+}
+.nu-copy > .nu-input {
+  flex: 1 1 12rem;
+  font-family: var(--nu-font-code);
+}
+
+/* ── Dialog ── */
+.nu-dialog {
+  width: min(32rem, 100% - var(--nu-space-4) * 2);
+  max-width: none;
+  max-height: calc(100dvh - var(--nu-space-4) * 2);
+  padding: 0;
+  overflow-y: auto;
+  border: var(--nu-border-width) solid var(--nu-border-control);
+  border-radius: var(--nu-radius-card);
+  background: var(--nu-surface);
+  box-shadow: var(--nu-shadow);
+  color: var(--nu-text);
+  overscroll-behavior: contain;
+}
+.nu-dialog[data-size="lg"] {
+  width: min(48rem, 100% - var(--nu-space-4) * 2);
+}
+.nu-dialog::backdrop {
+  background: var(--nu-backdrop);
+}
+.nu-dialog-body {
+  display: grid;
+  gap: var(--nu-space-4);
+  padding: var(--nu-space-5);
+}
+.nu-dialog-body > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nu-space-4);
+}
+.nu-dialog-body > header > .nu-heading:focus {
+  outline: none;
+}
+.nu-dialog-body > footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--nu-space-2);
+}
+.nu-dialog-body > :where(p) {
+  margin: 0;
+}
+
+/* ── Loading y EmptyState ── */
+.nu-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nu-space-3);
+  margin: 0;
+  padding: var(--nu-space-6);
+  color: var(--nu-muted);
+}
+.nu-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--nu-space-4);
+  padding: var(--nu-space-8) var(--nu-space-5);
+  border: var(--nu-border-width) dashed var(--nu-border-control);
+  border-radius: var(--nu-radius-card);
+  color: var(--nu-muted);
+  text-align: center;
+}
+
+/* ── PageHeader ── */
+.nu-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--nu-space-5);
+  padding-block: var(--nu-space-7);
+}
+.nu-page-header > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nu-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nu-space-2);
+}
+.nu-eyebrow {
+  margin: 0 0 var(--nu-space-2);
+  color: var(--nu-accent);
+  font-family: var(--nu-font-data);
+  font-size: var(--nu-text-sm);
+}
+.nu-lead {
+  max-width: var(--nu-measure);
+  margin: var(--nu-space-3) 0 0;
+  color: var(--nu-muted);
+}
+
+/* ── Table y CodeBlock ── */
+.nu-table {
+  overflow-x: auto;
+}
+.nu-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+.nu-table :is(th, td) {
+  padding: var(--nu-space-3);
+  border-bottom: var(--nu-border-width) solid var(--nu-border);
+  text-align: start;
+  vertical-align: middle;
+}
+.nu-table th {
+  font-weight: var(--nu-weight-medium);
+  white-space: nowrap;
+}
+.nu-code {
+  margin: 0;
+  padding: var(--nu-space-4);
+  overflow-x: auto;
+  border-radius: var(--nu-radius);
+  background: var(--nu-surface-2);
+  color: var(--nu-text);
+  font-family: var(--nu-font-code);
+  font-size: var(--nu-text-sm);
+}
+.nu-code > code {
+  font: inherit;
+}
+
+/* ── ToggleGroup ── */
+.nu-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nu-space-2);
+}
+
+/* ── NavBar ── */
+.nu-nav {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nu-space-2) var(--nu-space-4);
+  padding: var(--nu-space-2) max(var(--nu-space-4), calc((100% - var(--nu-max-width)) / 2));
+  border-bottom: var(--nu-border-width) solid var(--nu-border);
+  background: var(--nu-bg);
+}
+.nu-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--nu-target);
+  color: var(--nu-text);
+  text-decoration: none;
+}
+.nu-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.nu-nav a[aria-current] {
+  color: var(--nu-accent);
+  font-weight: var(--nu-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.nu-nav .nu-nav-brand {
+  margin-inline-end: auto;
+  font-family: var(--nu-font-data);
+  font-weight: var(--nu-weight-medium);
+}
+.nu-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--nu-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 48rem) {
+  .nu-nav nav > .nu-btn {
+    display: none;
+  }
+}
+@media (max-width: 47.99rem) {
+  .nu-nav ul {
+    position: absolute;
+    inset: 100% 0 auto;
+    z-index: var(--nu-z-sticky);
+    flex-direction: column;
+    padding: var(--nu-space-2) var(--nu-space-4);
+    border-bottom: var(--nu-border-width) solid var(--nu-border);
+    background: var(--nu-bg);
+  }
+  .nu-nav ul:not([data-open]) {
+    display: none;
+  }
+  .nu-nav ul a {
+    width: 100%;
+  }
+}
+
+/* ── Barras fijas ── */
+.nu-nav[data-sticky] {
+  position: sticky;
+  top: 0;
+  z-index: calc(var(--nu-z-sticky) + 1);
+}
+:root:has(.nu-nav[data-sticky]) {
+  --nu-sticky-top: var(--nu-bar-height);
+}
+/* Que un salto a un ancla no quede debajo de ellas (WCAG 2.4.11). */
+:root:has(:is(.nu-nav[data-sticky], .nu-side)) {
+  scroll-padding-top: calc(var(--nu-sticky-top) + var(--nu-sticky-side));
+}
+
+/* ── SideNav y SidebarLayout ── */
+.nu-side {
+  position: sticky;
+  top: var(--nu-sticky-top);
+  z-index: var(--nu-z-sticky);
+  margin-inline: calc(var(--nu-space-4) * -1);
+  padding: var(--nu-space-2) var(--nu-space-4);
+  border-bottom: var(--nu-border-width) solid var(--nu-border);
+  background: var(--nu-bg);
+}
+/* Abierta flota sobre el contenido: si lo empujara, el salto a cada ancla quedaría corrido al cerrarse. */
+.nu-side > [id] {
+  position: absolute;
+  inset: 100% 0 auto;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: var(--nu-space-2) var(--nu-space-4);
+  border-bottom: var(--nu-border-width) solid var(--nu-border);
+  background: var(--nu-bg);
+}
+.nu-side > [id]:not([data-open]) {
+  display: none;
+}
+.nu-side ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nu-side-title {
+  margin: var(--nu-space-4) 0 var(--nu-space-1);
+  padding-inline: var(--nu-space-3);
+  color: var(--nu-muted);
+  font-size: var(--nu-text-sm);
+}
+.nu-side > [id] > :first-child > .nu-side-title {
+  margin-top: 0;
+}
+.nu-side a {
+  display: flex;
+  align-items: center;
+  min-height: var(--nu-target);
+  padding-inline: var(--nu-space-3);
+  border-inline-start: 3px solid transparent;
+  color: var(--nu-text);
+  text-decoration: none;
+}
+.nu-side a:hover {
+  text-decoration: underline;
+}
+.nu-side a:focus-visible {
+  outline: var(--nu-focus-width) solid var(--nu-focus);
+  outline-offset: calc(var(--nu-focus-width) * -1);
+}
+.nu-side a[aria-current] {
+  border-color: var(--nu-accent);
+  color: var(--nu-accent);
+  font-weight: var(--nu-weight-medium);
+}
+.nu-sidebar-layout > * {
+  min-width: 0;
+}
+@media (max-width: 55.99rem) {
+  :root:has(.nu-side) {
+    --nu-sticky-side: var(--nu-bar-height);
+  }
+}
+@media (min-width: 56rem) {
+  .nu-sidebar-layout {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: var(--nu-space-8);
+  }
+  .nu-side {
+    align-self: start;
+    max-height: calc(100vh - var(--nu-sticky-top));
+    overflow-y: auto;
+    margin: 0;
+    padding: var(--nu-space-6) 0;
+    border: 0;
+  }
+  .nu-side > .nu-btn {
+    display: none;
+  }
+  .nu-side > [id],
+  .nu-side > [id]:not([data-open]) {
+    display: block;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+  }
+}
+
+/* ── Footer ── */
+.nu-footer {
+  margin-top: var(--nu-space-section);
+  padding-block: var(--nu-space-8);
+  border-top: var(--nu-border-width) solid var(--nu-border);
+}
+.nu-footer li > .nu-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--nu-target);
+}
+
+/* ── Movimiento ──
+   Solo para quien no pidió reducirlo: sin esta regla todo funciona igual, pero al instante.
+   El CSS de cada componente define el estado final; acá se anima cómo se llega. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.nu-btn, .nu-input, .nu-nav a) {
+    transition: border-color var(--nu-duration-fast) var(--nu-ease), background-color var(--nu-duration-fast) var(--nu-ease), color var(--nu-duration-fast) var(--nu-ease);
+  }
+  .nu-acc-button > .nu-icon {
+    transition: transform var(--nu-duration-base) var(--nu-ease);
+  }
+  .nu-spinner {
+    animation: nu-spin 0.8s linear infinite;
+  }
+  .nu-error,
+  .nu-alert:is([role="alert"], [role="status"]) {
+    animation: nu-enter var(--nu-duration-base) var(--nu-ease);
+  }
+  /* Ventana modal: aparece y se va con un fundido. */
+  .nu-dialog,
+  .nu-dialog::backdrop {
+    transition: opacity var(--nu-duration-base) var(--nu-ease), translate var(--nu-duration-base) var(--nu-ease), display var(--nu-duration-base) allow-discrete, overlay var(--nu-duration-base) allow-discrete;
+  }
+  .nu-dialog:not([open]),
+  .nu-dialog:not([open])::backdrop {
+    opacity: 0;
+  }
+  @starting-style {
+    .nu-dialog[open],
+    .nu-dialog[open]::backdrop {
+      opacity: 0;
+    }
+    .nu-dialog[open] {
+      translate: 0 0.5rem;
+    }
+  }
+  /* Menú del celular: entra y sale deslizando. `display` espera a que termine. */
+  @media (max-width: 47.99rem) {
+    .nu-nav ul {
+      transition: opacity var(--nu-duration-base) var(--nu-ease), translate var(--nu-duration-base) var(--nu-ease), display var(--nu-duration-base) allow-discrete;
+    }
+    .nu-nav ul:not([data-open]) {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+    @starting-style {
+      .nu-nav ul[data-open] {
+        opacity: 0;
+        translate: 0 -0.5rem;
+      }
+    }
+  }
+  /* Panel del acordeón: crece hasta el alto de su contenido, donde el navegador sabe animar a `auto`. */
+  @supports (interpolate-size: allow-keywords) {
+    .nu-acc-panel {
+      interpolate-size: allow-keywords;
+      overflow-y: clip;
+      overflow-clip-margin: 0.5rem;
+      transition: height var(--nu-duration-base) var(--nu-ease), padding var(--nu-duration-base) var(--nu-ease), opacity var(--nu-duration-base) var(--nu-ease), display var(--nu-duration-base) allow-discrete;
+    }
+    .nu-acc-panel[hidden] {
+      height: 0;
+      padding-block: 0;
+      opacity: 0;
+    }
+    @starting-style {
+      .nu-acc-panel:not([hidden]) {
+        height: 0;
+        padding-block: 0;
+        opacity: 0;
+      }
+    }
+  }
+}
+@keyframes nu-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes nu-enter {
+  from {
+    opacity: 0;
+    translate: 0 -0.25rem;
+  }
+}

@@ -1,0 +1,110 @@
+/* neutro-ui: tokens.
+   Sin marca: los colores son los del sistema (Canvas, CanvasText, ButtonFace, LinkText), que ya cambian solos
+   entre claro y oscuro, y la tipografía es la del sistema operativo. Para darle identidad a un producto se
+   redefinen estos tokens en su propio CSS. `:where()` deja la especificidad en cero: lo del producto gana
+   sin importar en qué orden se carguen las hojas. */
+
+:where(:root) {
+  /* Color: superficies y texto */
+  --nu-bg: Canvas;
+  --nu-surface: Canvas;
+  --nu-surface-2: color-mix(in srgb, CanvasText 6%, Canvas);
+  --nu-text: CanvasText;
+  --nu-muted: color-mix(in srgb, CanvasText 72%, Canvas);
+  /* Decorativo: separa, pero no es la única pista de nada. */
+  --nu-border: color-mix(in srgb, CanvasText 22%, Canvas);
+  /* Borde de campos: identifica el control, así que necesita 3:1 (WCAG 1.4.11). */
+  --nu-border-control: color-mix(in srgb, CanvasText 58%, Canvas);
+
+  /* Color: acción y foco */
+  --nu-button-bg: ButtonFace;
+  --nu-button-text: ButtonText;
+  --nu-primary: CanvasText;
+  --nu-on-primary: Canvas;
+  --nu-link: LinkText;
+  --nu-accent: CanvasText;
+  --nu-accent-bg: color-mix(in srgb, CanvasText 6%, Canvas);
+  --nu-focus: LinkText;
+
+  /* Color: estados. Solo comunican significado; siempre van con texto. */
+  --nu-ok: light-dark(#0b5a2a, #93e0ae);
+  --nu-ok-bg: light-dark(#e4f4e9, #14301f);
+  --nu-warn: light-dark(#6b4300, #f2cb7d);
+  --nu-warn-bg: light-dark(#fbf0da, #362a10);
+  --nu-bad: light-dark(#9b1c16, #ffa8a1);
+  --nu-bad-bg: light-dark(#fbe5e3, #3b1b19);
+  --nu-danger: light-dark(#b3261e, #ffa8a1);
+  --nu-on-danger: light-dark(#ffffff, #3b1b19);
+  --nu-backdrop: rgb(0 0 0 / 0.5);
+
+  /* Tipografía */
+  --nu-font-body: system-ui, sans-serif;
+  --nu-font-heading: var(--nu-font-body);
+  --nu-text-sm: 0.875rem;
+  --nu-text-md: 1rem;
+  --nu-text-lg: 1.125rem;
+  --nu-text-xl: 1.25rem;
+  --nu-font-data: var(--nu-font-body);
+  --nu-font-code: ui-monospace, monospace;
+  --nu-text-2xl: 1.75rem;
+  --nu-text-3xl: clamp(2rem, 6vw, 2.75rem);
+  --nu-line-height: 1.6;
+  --nu-weight-medium: 600;
+  --nu-weight-heading: 700;
+  --nu-tracking-heading: normal;
+  --nu-button-weight: 400;
+  --nu-button-transform: none;
+  --nu-badge-transform: none;
+  --nu-badge-tracking: normal;
+
+  /* Espacios (múltiplos de 0.25rem) */
+  --nu-space-1: 0.25rem;
+  --nu-space-2: 0.5rem;
+  --nu-space-3: 0.75rem;
+  --nu-space-4: 1rem;
+  --nu-space-5: 1.25rem;
+  --nu-space-6: 1.5rem;
+  --nu-space-7: 2rem;
+  --nu-space-8: 2.5rem;
+  --nu-space-9: 3rem;
+  --nu-space-section: clamp(2rem, 6vw, 4rem);
+
+  /* Forma: esquinas rectas y sin sombras */
+  --nu-radius: 0;
+  --nu-radius-card: var(--nu-radius);
+  --nu-radius-badge: var(--nu-radius);
+  --nu-border-width: 1px;
+  --nu-shadow: none;
+  --nu-shadow-button: none;
+
+  /* Movimiento: corto y funcional. Solo corre si la persona no pidió menos movimiento. */
+  --nu-duration-fast: 0.15s;
+  --nu-duration-base: 0.25s;
+  --nu-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Accesibilidad: tamaño táctil y anillo de foco */
+  --nu-target: 2.75rem;
+  --nu-focus-width: 3px;
+  --nu-focus-offset: 2px;
+
+  /* Medidas y capas */
+  --nu-max-width: 72rem;
+  --nu-measure: 65ch;
+  --nu-bar-height: calc(var(--nu-target) + var(--nu-space-2) * 2 + var(--nu-border-width));
+  /* Cuánto tapan arriba las barras fijas: lo suma solo cada una que se usa. */
+  --nu-sticky-top: 0px;
+  --nu-sticky-side: 0px;
+  --nu-z-sticky: 10;
+  --nu-z-skip: 100;
+}
+
+/* Claro u oscuro según el sistema, salvo que se fuerce con data-scheme en <html>. */
+:root {
+  color-scheme: light dark;
+}
+[data-scheme="light"] {
+  color-scheme: light;
+}
+[data-scheme="dark"] {
+  color-scheme: dark;
+}

@@ -1,0 +1,80 @@
+{
+  "name": "neutro-ui",
+  "version": "0.1.0",
+  "description": "Design system de React sin marca: componentes accesibles con los estilos por defecto del sistema, en claro y oscuro.",
+  "keywords": [
+    "design-system",
+    "react",
+    "accessibility",
+    "a11y",
+    "wcag",
+    "theming",
+    "css-variables"
+  ],
+  "license": "MIT",
+  "author": "Diego Quintana (https://www.diegoquintana.ar)",
+  "homepage": "https://github.com/diegoquintanadeitu/neutro-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/diegoquintanadeitu/neutro-ui.git"
+  },
+  "bugs": "https://github.com/diegoquintanadeitu/neutro-ui/issues",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "import": "./dist/icons.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.json && vite build && tsc -p tsconfig.build.json && node scripts/build-css.mjs",
+    "build:demo": "vite build --mode demo",
+    "preview:demo": "vite preview --mode demo --port 4173 --strictPort",
+    "check:package": "node scripts/check-package.mjs",
+    "validate": "npm run lint && npm test && npm run build && npm run check:package",
+    "ux": "node scripts/ux.mjs",
+    "check": "npm run validate && npm run ux",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "prepublishOnly": "npm run check"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^30.1.3",
+    "oxlint": "^1.98.0",
+    "publint": "^0.3.25",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~6.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

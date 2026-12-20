@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>neutro-ui · componentes</title>
+    <link rel="icon" href="data:," />
+    <!-- Antes de pintar: claro u oscuro, si la persona ya eligió. -->
+    <script>
+      try {
+        var scheme = localStorage.getItem("nu-scheme");
+        if (scheme === "light" || scheme === "dark") document.documentElement.dataset.scheme = scheme;
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="nu-root">
+    <div id="root"></div>
+    <script type="module" src="/demo/main.tsx"></script>
+  </body>
+</html>
