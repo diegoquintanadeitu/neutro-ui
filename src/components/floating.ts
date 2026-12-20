@@ -7,23 +7,29 @@ type Align = "start" | "center" | "end" | "right";
 const GAP = 4;
 const MARGIN = 8;
 
-/** Debajo del ancla o, si no entra, arriba. Si no entra en ninguno de los dos, se corre para verse entero. */
-function place(el: HTMLElement, from: HTMLElement, align: Align) {
+/**
+ * Debajo del ancla o, si no entra, arriba. Si no entra en ninguno de los dos, se corre para verse entero.
+ * Con `stayAbove` sigue arriba aunque ahora entre abajo. Devuelve si quedó arriba.
+ */
+function place(el: HTMLElement, from: HTMLElement, align: Align, stayAbove: boolean) {
   const a = from.getBoundingClientRect();
-  // Primero el ancho: de él depende el alto.
+  // Primero el ancho y el lugar que hay: de ellos depende el alto.
   el.style.setProperty("--anchor-width", `${a.width}px`);
+  el.style.setProperty("--anchor-room", `${Math.max(window.innerHeight - a.bottom, a.top) - GAP - MARGIN}px`);
   const { width, height } = el.getBoundingClientRect();
   if (align === "right") {
     el.style.top = `${a.top + a.height / 2 - height / 2}px`;
     el.style.left = `${a.right + GAP}px`;
-    return;
+    return false;
   }
   const below = a.bottom + GAP;
   const above = a.top - GAP - height;
   const left = align === "start" ? a.left : align === "end" ? a.right - width : a.left + a.width / 2 - width / 2;
   const lowest = window.innerHeight - MARGIN - height;
-  el.style.top = `${below <= lowest ? below : above >= MARGIN ? above : Math.max(MARGIN, lowest)}px`;
+  const goesAbove = above >= MARGIN && (stayAbove || below > lowest);
+  el.style.top = `${goesAbove ? above : below <= lowest ? below : Math.max(MARGIN, lowest)}px`;
   el.style.left = `${Math.max(MARGIN, Math.min(left, document.documentElement.clientWidth - width - MARGIN))}px`;
+  return goesAbove;
 }
 
 /**
@@ -36,12 +42,22 @@ export function useFloating(open: boolean, anchor: Ref, floating: Ref, align: Al
     const from = anchor.current;
     if (!open || !el || !from) return;
     el.showPopover?.();
-    const update = () => place(el, from, align);
+    let above = false;
+    const update = () => {
+      above = place(el, from, align, false);
+    };
     update();
+    // Si cambia de tamaño (una lista que se filtra) sigue pegado al ancla, y del mismo lado: no salta mientras se escribe.
+    const resized = new ResizeObserver(() => {
+      above = place(el, from, align, above);
+    });
+    resized.observe(el);
+    resized.observe(from);
     // `true`: también cuando se desplaza un contenedor de adentro de la página.
     window.addEventListener("scroll", update, true);
     window.addEventListener("resize", update);
     return () => {
+      resized.disconnect();
       window.removeEventListener("scroll", update, true);
       window.removeEventListener("resize", update);
       if (el.isConnected) el.hidePopover?.();

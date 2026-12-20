@@ -23,3 +23,10 @@ HTMLElement.prototype.showPopover ??= function (this: HTMLElement) {
 HTMLElement.prototype.hidePopover ??= function (this: HTMLElement) {
   this.style.display = "";
 };
+
+// jsdom tampoco mide: no hay cambios de tamaño que avisar. Cada prueba que los necesite los dispara.
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};

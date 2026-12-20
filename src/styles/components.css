@@ -1095,8 +1095,10 @@ textarea.nu-input {
   box-shadow: var(--nu-shadow-float);
   color: var(--nu-text);
 }
+/* Nunca más alta que el lugar libre: no tapa el campo donde se escribe. */
 .nu-options {
   width: var(--anchor-width);
+  max-height: min(20rem, 60vh, var(--anchor-room));
   list-style: none;
 }
 .nu-menu {
