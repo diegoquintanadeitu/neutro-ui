@@ -15,3 +15,11 @@ HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
   this.removeAttribute("open");
   this.dispatchEvent(new Event("close"));
 };
+
+// Igual con la Popover API: jsdom oculta lo que tiene `popover` pero no sabe mostrarlo.
+HTMLElement.prototype.showPopover ??= function (this: HTMLElement) {
+  this.style.display = "block";
+};
+HTMLElement.prototype.hidePopover ??= function (this: HTMLElement) {
+  this.style.display = "";
+};

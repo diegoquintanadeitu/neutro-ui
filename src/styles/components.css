@@ -30,7 +30,7 @@
 }
 
 /* Foco visible e igual en todo lo que se puede usar con el teclado. */
-:is(.nu-btn, .nu-link, .nu-input, .nu-choice input, .nu-acc-button, .nu-nav a, .nu-skip, .nu-table, .nu-code):focus-visible {
+:is(.nu-btn, .nu-link, .nu-input, .nu-choice input, .nu-acc-button, .nu-nav a, .nu-skip, .nu-table, .nu-code, .nu-slider, .nu-tabs [role="tabpanel"]):focus-visible {
   outline: var(--nu-focus-width) solid var(--nu-focus);
   outline-offset: var(--nu-focus-offset);
 }
@@ -318,23 +318,23 @@
   line-height: 1.2;
   text-transform: var(--nu-badge-transform);
 }
-[data-tone="neutral"]:is(.nu-badge, .nu-alert) {
+[data-tone="neutral"]:is(.nu-badge, .nu-alert, .nu-toast) {
   background: var(--nu-surface-2);
   color: var(--nu-muted);
 }
-[data-tone="accent"]:is(.nu-badge, .nu-alert) {
+[data-tone="accent"]:is(.nu-badge, .nu-alert, .nu-toast) {
   background: var(--nu-accent-bg);
   color: var(--nu-accent);
 }
-[data-tone="ok"]:is(.nu-badge, .nu-alert) {
+[data-tone="ok"]:is(.nu-badge, .nu-alert, .nu-toast) {
   background: var(--nu-ok-bg);
   color: var(--nu-ok);
 }
-[data-tone="warn"]:is(.nu-badge, .nu-alert) {
+[data-tone="warn"]:is(.nu-badge, .nu-alert, .nu-toast) {
   background: var(--nu-warn-bg);
   color: var(--nu-warn);
 }
-[data-tone="bad"]:is(.nu-badge, .nu-alert) {
+[data-tone="bad"]:is(.nu-badge, .nu-alert, .nu-toast) {
   background: var(--nu-bad-bg);
   color: var(--nu-bad);
 }
@@ -467,6 +467,10 @@
   max-width: var(--nu-measure);
   margin: var(--nu-space-3) 0 var(--nu-space-6);
   color: var(--nu-muted);
+}
+/* Después de contenido suelto, aire antes de la línea. Entre secciones ya lo pone la anterior. */
+:not(.nu-section, .nu-page-header) + .nu-section {
+  margin-top: var(--nu-space-7);
 }
 .nu-section > .nu-heading:not(:has(+ .nu-section-lead)) {
   margin-bottom: var(--nu-space-6);
@@ -886,6 +890,430 @@ textarea.nu-input {
   min-height: var(--nu-target);
 }
 
+/* ── Switch, Slider y FileField ── */
+.nu-choice .nu-switch {
+  appearance: none;
+  position: relative;
+  width: 2.75rem;
+  height: 1.5rem;
+  border: 2px solid var(--nu-border-control);
+  border-radius: 999px;
+  background: var(--nu-surface);
+  cursor: inherit;
+}
+.nu-switch::before {
+  content: "";
+  position: absolute;
+  inset-block: 2px;
+  inset-inline-start: 2px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--nu-border-control);
+}
+.nu-switch:checked {
+  border-color: var(--nu-primary);
+  background: var(--nu-primary);
+}
+.nu-switch:checked::before {
+  inset-inline-start: calc(100% - 1rem - 2px);
+  background: var(--nu-on-primary);
+}
+.nu-slider {
+  width: 100%;
+  height: var(--nu-target);
+  margin: 0;
+  accent-color: var(--nu-accent);
+  cursor: pointer;
+}
+.nu-file {
+  padding: var(--nu-space-2);
+  border-style: dashed;
+}
+.nu-file::file-selector-button {
+  margin: 0;
+  margin-inline-end: var(--nu-space-3);
+  padding: var(--nu-space-1) var(--nu-space-3);
+  border: var(--nu-border-width) solid var(--nu-border-control);
+  border-radius: var(--nu-radius);
+  background: var(--nu-button-bg);
+  color: var(--nu-button-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ── Lo que flota: Menu, Combobox y Tooltip ── */
+.nu-popup,
+.nu-tooltip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: var(--nu-border-width) solid var(--nu-border-control);
+  border-radius: var(--nu-radius);
+}
+.nu-popup {
+  max-width: calc(100vw - var(--nu-space-4));
+  max-height: min(20rem, 60vh);
+  overflow-y: auto;
+  padding: var(--nu-space-1) 0;
+  background: var(--nu-surface);
+  box-shadow: var(--nu-shadow-float);
+  color: var(--nu-text);
+}
+.nu-options {
+  width: var(--anchor-width);
+  list-style: none;
+}
+.nu-menu {
+  min-width: 12rem;
+}
+:is(.nu-options > [role="option"], .nu-menu > [role="menuitem"]) {
+  display: flex;
+  align-items: center;
+  gap: var(--nu-space-3);
+  width: 100%;
+  min-height: var(--nu-target);
+  padding: var(--nu-space-2) var(--nu-space-4);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nu-menu > [data-danger] {
+  color: var(--nu-bad);
+}
+:is(.nu-options > [role="option"], .nu-menu > [role="menuitem"]):is(:hover, :focus, [data-active]):not([aria-disabled]) {
+  background: var(--nu-surface-2);
+  outline: 2px solid var(--nu-focus);
+  outline-offset: -2px;
+}
+.nu-options > [aria-selected="true"] {
+  font-weight: var(--nu-weight-medium);
+}
+.nu-popup [aria-disabled] {
+  color: var(--nu-muted);
+  cursor: default;
+}
+.nu-tooltip-anchor {
+  display: inline-flex;
+}
+.nu-tooltip {
+  max-width: 18rem;
+  padding: var(--nu-space-1) var(--nu-space-3);
+  background: var(--nu-text);
+  color: var(--nu-bg);
+  font-size: var(--nu-text-sm);
+}
+
+/* ── Calendar y campos de fecha ── */
+.nu-date {
+  display: flex;
+  gap: var(--nu-space-2);
+}
+.nu-date > .nu-input {
+  flex: 1;
+  min-width: 0;
+}
+.nu-date-parts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--nu-space-3);
+}
+.nu-date-parts > .nu-field {
+  flex: 1 1 8rem;
+  align-self: flex-start;
+}
+.nu-date-parts > .nu-field:has(.nu-date) {
+  flex-basis: 12rem;
+}
+.nu-calendar {
+  display: grid;
+  gap: var(--nu-space-2);
+  width: min(21rem, 100%);
+}
+.nu-calendar-head {
+  display: flex;
+  gap: var(--nu-space-1);
+}
+.nu-calendar-head > select {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  padding-inline: var(--nu-space-2);
+  border-color: transparent;
+  background: none;
+  font-weight: var(--nu-weight-medium);
+}
+.nu-calendar > table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.nu-calendar th {
+  padding: var(--nu-space-1) 0;
+  color: var(--nu-muted);
+  font-size: var(--nu-text-sm);
+  font-weight: 400;
+}
+.nu-calendar td {
+  padding: 0;
+}
+.nu-calendar td > button {
+  width: 100%;
+  min-height: var(--nu-target);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--nu-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.nu-calendar td > button:hover {
+  border-color: var(--nu-border-control);
+}
+.nu-calendar [aria-current="date"] {
+  font-weight: var(--nu-weight-heading);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.nu-calendar [data-between] {
+  background: var(--nu-surface-2);
+}
+.nu-calendar [aria-selected="true"]:not([data-between]) > button {
+  background: var(--nu-primary);
+  color: var(--nu-on-primary);
+}
+.nu-calendar [aria-disabled] {
+  color: var(--nu-muted);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.nu-calendar td > button:focus-visible {
+  position: relative;
+  outline: var(--nu-focus-width) solid var(--nu-focus);
+  outline-offset: 1px;
+}
+.nu-calendar-popup {
+  width: min(22.5rem, 100vw - var(--nu-space-4));
+  max-height: none;
+  padding: var(--nu-space-3);
+}
+
+/* ── ToastProvider ── */
+.nu-toasts {
+  position: fixed;
+  inset: auto var(--nu-space-4) var(--nu-space-4);
+  z-index: var(--nu-z-toast);
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+.nu-toasts > ul {
+  display: grid;
+  justify-items: center;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nu-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--nu-space-3);
+  max-width: min(36rem, 100%);
+  margin-top: var(--nu-space-2);
+  padding: var(--nu-space-2) var(--nu-space-2) var(--nu-space-2) var(--nu-space-4);
+  border: var(--nu-border-width) solid currentColor;
+  border-radius: var(--nu-radius);
+  box-shadow: var(--nu-shadow-float);
+  pointer-events: auto;
+}
+.nu-toast > span {
+  flex: 1;
+}
+
+/* ── Drawer ── */
+.nu-dialog[data-side] {
+  width: min(26rem, 100% - var(--nu-space-7));
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  margin-inline-start: auto;
+  border-width: 0;
+  border-inline-start-width: var(--nu-border-width);
+  border-radius: 0;
+}
+
+/* ── Tabs ── */
+.nu-tabs > [role="tablist"] {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: var(--nu-border-width) solid var(--nu-border);
+}
+.nu-tabs [role="tab"] {
+  flex: none;
+  min-height: var(--nu-target);
+  padding: var(--nu-space-2) var(--nu-space-4);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--nu-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.nu-tabs [role="tab"]:hover {
+  color: var(--nu-text);
+}
+.nu-tabs [aria-selected="true"] {
+  border-color: var(--nu-accent);
+  color: var(--nu-accent);
+  font-weight: var(--nu-weight-medium);
+}
+.nu-tabs [role="tab"]:focus-visible {
+  outline: var(--nu-focus-width) solid var(--nu-focus);
+  outline-offset: calc(var(--nu-focus-width) * -1);
+}
+.nu-tabs > [role="tabpanel"]:not([hidden]) {
+  padding-block: var(--nu-space-4);
+}
+
+/* ── Breadcrumbs, Pagination y Stepper ── */
+:is(.nu-breadcrumbs, .nu-pagination) > :is(ol, ul),
+.nu-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nu-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nu-breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+}
+.nu-breadcrumbs li > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--nu-target);
+  min-height: var(--nu-target);
+}
+.nu-breadcrumbs li + li::before {
+  content: "/" / "";
+  margin-inline: var(--nu-space-1) var(--nu-space-2);
+  color: var(--nu-muted);
+}
+.nu-pagination [data-gap-before]::before {
+  content: "…" / "";
+  margin-inline: var(--nu-space-2);
+}
+.nu-stepper {
+  gap: var(--nu-space-3) var(--nu-space-5);
+}
+.nu-stepper > li {
+  display: flex;
+  align-items: center;
+  gap: var(--nu-space-2);
+  color: var(--nu-muted);
+}
+.nu-stepper > [data-state] {
+  color: var(--nu-text);
+}
+.nu-stepper > [data-state="current"] {
+  font-weight: var(--nu-weight-medium);
+}
+.nu-step-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: var(--nu-border-width) solid var(--nu-border-control);
+  border-radius: 50%;
+}
+.nu-stepper > [data-state="current"] > .nu-step-mark {
+  border-color: var(--nu-primary);
+  background: var(--nu-primary);
+  color: var(--nu-on-primary);
+}
+
+/* ── Avatar, Divider, Progress y Skeleton ── */
+.nu-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--nu-target);
+  height: var(--nu-target);
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--nu-surface-2);
+  color: var(--nu-text);
+  font-weight: var(--nu-weight-medium);
+}
+.nu-avatar[data-size="sm"] {
+  width: 2rem;
+  height: 2rem;
+  font-size: var(--nu-text-sm);
+}
+.nu-avatar[data-size="lg"] {
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: var(--nu-text-xl);
+}
+.nu-avatar > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nu-divider {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: var(--nu-border-width) solid var(--nu-border);
+}
+div.nu-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--nu-space-4);
+  border: 0;
+  color: var(--nu-muted);
+}
+div.nu-divider::before,
+div.nu-divider::after {
+  content: "";
+  flex: 1;
+  border-top: var(--nu-border-width) solid var(--nu-border);
+}
+.nu-progress-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--nu-space-1) var(--nu-space-4);
+}
+.nu-progress {
+  width: 100%;
+  height: 0.75rem;
+  accent-color: var(--nu-accent);
+}
+.nu-skeleton {
+  display: grid;
+  gap: var(--nu-space-3);
+}
+.nu-skeleton > span {
+  height: 1em;
+  border-radius: var(--nu-radius);
+  background: var(--nu-border);
+}
+.nu-skeleton > :last-child:not(:first-child) {
+  width: 60%;
+}
+
 /* ── Movimiento ──
    Solo para quien no pidió reducirlo: sin esta regla todo funciona igual, pero al instante.
    El CSS de cada componente define el estado final; acá se anima cómo se llega. */
@@ -899,6 +1327,15 @@ textarea.nu-input {
   .nu-spinner {
     animation: nu-spin 0.8s linear infinite;
   }
+  .nu-switch,
+  .nu-switch::before {
+    transition: inset-inline-start var(--nu-duration-fast) var(--nu-ease), background-color var(--nu-duration-fast) var(--nu-ease);
+  }
+  .nu-skeleton > span {
+    animation: nu-pulse 1.6s ease-in-out infinite;
+  }
+  .nu-popup,
+  .nu-toast,
   .nu-error,
   .nu-alert:is([role="alert"], [role="status"]) {
     animation: nu-enter var(--nu-duration-base) var(--nu-ease);
@@ -919,6 +1356,9 @@ textarea.nu-input {
     }
     .nu-dialog[open] {
       translate: 0 0.5rem;
+    }
+    .nu-dialog[data-side][open] {
+      translate: 2rem 0;
     }
   }
   /* Menú del celular: entra y sale deslizando. `display` espera a que termine. */
@@ -968,5 +1408,10 @@ textarea.nu-input {
   from {
     opacity: 0;
     translate: 0 -0.25rem;
+  }
+}
+@keyframes nu-pulse {
+  50% {
+    opacity: 0.45;
   }
 }

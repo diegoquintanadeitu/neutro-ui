@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { Alert, Badge, Button, Card, CardHeader, Checkbox, ConfirmDialog, Container, CopyField, Dialog, EmptyState, Footer, NavBar, PageHeader, SchemeToggle, Select, SkipLink, Stack, Table, TextField, ToggleGroup } from "../../src";
+import { Badge, Button, Card, CardHeader, ConfirmDialog, Container, CopyField, Dialog, EmptyState, Footer, Menu, NavBar, PageHeader, SchemeToggle, Select, SkipLink, Stack, Switch, Table, TextField, ToastProvider, ToggleGroup, useToast } from "../../src";
+import { MoreIcon } from "../../src/icons";
 import { mount } from "./mount";
 
 type Web = { name: string; url: string; plan: "gratis" | "pago"; people: number };
@@ -16,7 +17,7 @@ function Panel() {
   const [adding, setAdding] = useState(false);
   const [error, setError] = useState<string>();
   const [removing, setRemoving] = useState<Web>();
-  const [notice, setNotice] = useState<string>();
+  const toast = useToast();
   const shown = webs.filter((w) => filter === "todas" || w.plan === filter);
 
   const close = () => {
@@ -29,7 +30,7 @@ function Panel() {
     const url = String(data.get("url")).trim();
     if (!/^\S+\.\S+$/.test(url)) return setError("Escribí una dirección completa, por ejemplo mi-web.com");
     setWebs([...webs, { name: String(data.get("name")) || url, url, plan: data.get("plan") as Web["plan"], people: 0 }]);
-    setNotice("Web agregada");
+    toast({ tone: "ok", message: "Web agregada" });
     close();
   };
 
@@ -48,7 +49,6 @@ function Panel() {
       <Container as="main" id="contenido" tabIndex={-1}>
         <PageHeader title="Webs" lead="Las que piden login antes de mostrarse." actions={<Button variant="primary" onClick={() => setAdding(true)}>Agregar web</Button>} />
         <Stack gap={5}>
-          <div aria-live="polite">{notice && <Alert tone="ok" live="off">{notice}</Alert>}</div>
           <ToggleGroup
             label="Filtrar webs"
             value={filter}
@@ -73,9 +73,16 @@ function Panel() {
                   </td>
                   <td>{w.people}</td>
                   <td>
-                    <Button variant="ghost" size="sm" onClick={() => setRemoving(w)} aria-label={`Eliminar ${w.name}`}>
-                      Eliminar
-                    </Button>
+                    <Menu
+                      label={`Acciones de ${w.name}`}
+                      icon={<MoreIcon />}
+                      iconOnly
+                      variant="ghost"
+                      items={[
+                        { label: "Ver personas", href: "#conexion" },
+                        { label: "Eliminar", danger: true, onSelect: () => setRemoving(w) },
+                      ]}
+                    />
                   </td>
                 </tr>
               ))}
@@ -86,7 +93,7 @@ function Panel() {
           <Card id="conexion" aria-labelledby="conexion-title">
             <CardHeader id="conexion-title" level={2} title="Conexión" />
             <CopyField label="Identificador" value="web_8f3a21" />
-            <Checkbox label="Pedir un segundo paso al entrar" hint="Un código del teléfono, además de la contraseña." defaultChecked />
+            <Switch label="Pedir un segundo paso al entrar" hint="Un código del teléfono, además de la contraseña." defaultChecked />
           </Card>
         </Stack>
       </Container>
@@ -127,7 +134,7 @@ function Panel() {
         onCancel={() => setRemoving(undefined)}
         onConfirm={() => {
           setWebs(webs.filter((w) => w !== removing));
-          setNotice("Web eliminada");
+          toast({ message: `${removing?.name} eliminada`, action: { label: "Deshacer", onClick: () => setWebs(webs) } });
           setRemoving(undefined);
         }}
       >
@@ -137,4 +144,8 @@ function Panel() {
   );
 }
 
-mount(<Panel />);
+mount(
+  <ToastProvider>
+    <Panel />
+  </ToastProvider>,
+);

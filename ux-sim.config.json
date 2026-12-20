@@ -9,7 +9,14 @@
     { "name": "menú abierto", "page": "/ejemplo-web.html", "click": ".nu-nav nav > button" },
     { "name": "modal abierto", "page": "/ejemplo-panel.html", "click": ".nu-page-actions button" },
     { "name": "campo con error", "page": "/ejemplo-panel.html", "click": [".nu-page-actions button", ".nu-dialog [type=submit]"] },
-    { "name": "confirmación abierta", "page": "/ejemplo-panel.html", "click": ".nu-table button" }
+    { "name": "confirmación abierta", "page": "/ejemplo-panel.html", "click": [".nu-table button", ".nu-menu [data-danger]"] },
+    { "name": "menú de acciones abierto", "page": "/ejemplo-panel.html", "click": ".nu-table button" },
+    { "name": "aviso con acción", "page": "/ejemplo-panel.html", "click": [".nu-table button", ".nu-menu [data-danger]", ".nu-dialog footer [data-variant=danger]"] },
+    { "name": "sugerencias abiertas", "page": "/", "click": "#combobox [role=combobox]" },
+    { "name": "aviso de error", "page": "/", "click": "#toastprovider .nu-stack > .nu-btn:last-child" },
+    { "name": "calendario abierto", "page": "/", "click": "#datepicker .nu-date > button" },
+    { "name": "calendario de período abierto", "page": "/", "click": "#daterangepicker .nu-date-parts > button" },
+    { "name": "panel lateral abierto", "page": "/", "click": "#drawer .nu-stack > .nu-btn" }
   ],
   "network": "wifi",
   "thresholds": { "maxNavItems": 100 },

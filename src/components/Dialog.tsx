@@ -14,6 +14,8 @@ export type DialogProps = {
   actions?: ReactNode;
   size?: "md" | "lg";
   closeLabel?: string;
+  /** Pegada al costado, de alto completo: ver Drawer. */
+  side?: boolean;
   /** `alertdialog` cuando interrumpe para pedir una decisión: ver ConfirmDialog. */
   role?: "dialog" | "alertdialog";
 };
@@ -22,7 +24,7 @@ export type DialogProps = {
  * Ventana modal sobre `<dialog>`: el navegador encierra el foco, desactiva el resto de la página y al cerrar
  * devuelve el foco a donde estaba. Al abrir, el foco va a `data-autofocus`, al primer campo o al título.
  */
-export function Dialog({ open, onClose, title, children, actions, size = "md", closeLabel = "Cerrar", role = "dialog" }: DialogProps) {
+export function Dialog({ open, onClose, title, children, actions, size = "md", closeLabel = "Cerrar", side, role = "dialog" }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -43,6 +45,7 @@ export function Dialog({ open, onClose, title, children, actions, size = "md", c
       role={role}
       className="nu-dialog"
       data-size={size === "lg" ? size : undefined}
+      data-side={side ? "" : undefined}
       aria-labelledby={titleId}
       onCancel={(e) => {
         // `cancel` también sube desde un <input type="file"> de adentro: ese no cierra nada.

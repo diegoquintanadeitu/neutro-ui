@@ -1,7 +1,14 @@
 # neutro-ui
 
-Design system de React **sin marca**. Trae lo que hace usable y accesible a un componente: estructura, teclado, foco
-visible, tamaño táctil y espaciado. Los colores y la tipografía son los del sistema, en claro y en oscuro.
+**Las piezas para construir cualquier web, ya resueltas y probadas.** Componentes accesibles de React para sitios,
+tiendas, paneles y aplicaciones: vos ponés el contenido y la lógica de tu producto.
+
+- **Para qué sirve:** que cada proyecto no tenga que rehacer, ni volver a probar, los mismos botones, formularios, menús,
+  ventanas y avisos. Funcionan con teclado y lector de pantalla, en celular, en claro y en oscuro.
+- **Es pública y gratuita**, con licencia MIT: se puede usar, copiar y modificar, también en proyectos comerciales.
+- **Viene con estilos** neutros, los del sistema. Con unas pocas variables de CSS toma la identidad de tu marca.
+- **Está hecha según estándares:** WCAG 2.2 nivel AA, los patrones de WAI-ARIA (APG), HTML nativo antes que JavaScript y
+  las preferencias de cada persona (tema oscuro, menos movimiento, alto contraste).
 
 ## Uso
 
@@ -22,16 +29,22 @@ import "neutro-ui/styles.css";
 - Claro u oscuro sigue al sistema. Para forzarlo: `<html data-scheme="light">` o `data-scheme="dark"`. `SchemeToggle`
   lo hace y recuerda la elección en `localStorage` (`nu-scheme`).
 - Cada componente tiene una sola clase (`nu-btn`, `nu-card`…). Las variantes son atributos, como `data-variant="primary"`.
+- La hoja trae todos los estilos: con esa línea tu web se ve como el catálogo.
 - Necesita React 19. Los textos que traen los componentes están en español y se cambian con props.
 
 ## Qué trae
 
-- **Acciones:** `Button` · `LinkButton` · `Link` · `ToggleGroup`
-- **Formularios:** `TextField` · `TextArea` · `Select` · `Checkbox` · `RadioGroup` · `CopyField`
-- **Composición:** `Container` · `Stack` · `Grid` · `Section` · `PageHeader` · `Heading`
-- **Contenido:** `Card` · `CardHeader` · `Badge` · `TagList` · `Table` · `Timeline` · `Accordion` · `CodeBlock`
-- **Avisos:** `Alert` · `Loading` · `EmptyState` · `Dialog` · `ConfirmDialog`
-- **Página:** `NavBar` · `SideNav` · `SidebarLayout` · `Footer` · `SkipLink` · `SchemeToggle` · `VisuallyHidden`
+- **Acciones:** `Button` · `LinkButton` · `Link` · `Menu` · `ToggleGroup`
+- **Formularios:** `TextField` · `TextArea` · `Select` · `Combobox` · `Checkbox` · `RadioGroup` · `Switch` · `Slider` ·
+  `FileField` · `CopyField`
+- **Fechas:** `DatePicker` · `DateTimePicker` · `DateRangePicker` · `Calendar`
+- **Composición:** `Container` · `Stack` · `Grid` · `Section` · `PageHeader` · `SidebarLayout` · `Heading` · `Divider`
+- **Contenido:** `Card` · `CardHeader` · `Badge` · `Avatar` · `TagList` · `Table` · `Timeline` · `Accordion` · `Tabs` ·
+  `CodeBlock`
+- **Avisos y espera:** `Alert` · `ToastProvider` y `useToast` · `Dialog` · `ConfirmDialog` · `Drawer` · `Tooltip` ·
+  `EmptyState` · `Loading` · `Progress` · `Skeleton`
+- **Navegación:** `NavBar` · `SideNav` · `Breadcrumbs` · `Pagination` · `Stepper` · `Footer` · `SkipLink`
+- **Otros:** `SchemeToggle` · `VisuallyHidden`
 - **Íconos**, en `neutro-ui/icons`, uno por export; con `Icon` se arman los propios:
 
 ```tsx
@@ -81,7 +94,7 @@ criterio humano en cada producto.
 
 ## Navegadores
 
-Usa `light-dark()` y `color-mix()`: Chrome y Edge 123, Safari 17.5 y Firefox 120 en adelante. Vite adapta
+Usa `light-dark()`, `color-mix()` y la Popover API: Chrome y Edge 123, Safari 17.5 y Firefox 125 en adelante. Vite adapta
 `light-dark()` a navegadores anteriores al compilar.
 
 ## Licencia

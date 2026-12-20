@@ -1,6 +1,7 @@
 import { useEffect } from "react";
-import { CodeBlock, Footer, Heading, NavBar, PageHeader, SchemeToggle, Section, SidebarLayout, SideNav, SkipLink, Stack } from "../src";
+import { CodeBlock, Footer, Heading, NavBar, SchemeToggle, Section, SidebarLayout, SideNav, SkipLink, Stack } from "../src";
 import { entryId, GROUPS } from "./entries";
+import { INTRO, Intro } from "./Intro";
 
 /** El catálogo está hecho con la propia librería, sin CSS aparte. */
 export function Catalog() {
@@ -21,9 +22,9 @@ export function Catalog() {
         ]}
         actions={<SchemeToggle />}
       />
-      <SidebarLayout sidebar={<SideNav label="Índice" groups={GROUPS.map((g) => ({ title: g.title, items: g.entries.map((e) => ({ href: `#${entryId(e.name)}`, label: e.name })) }))} />}>
+      <SidebarLayout sidebar={<SideNav label="Índice" groups={[INTRO, ...GROUPS.map((g) => ({ title: g.title, items: g.entries.map((e) => ({ href: `#${entryId(e.name)}`, label: e.name })) }))]} />}>
         <main id="contenido" tabIndex={-1}>
-          <PageHeader title="Componentes" lead="Base accesible con los estilos por defecto del sistema, en claro y oscuro. Los compuestos están armados con las piezas de la base." />
+          <Intro />
           {GROUPS.flatMap((g) => g.entries).map(({ name, also, builtWith, description, code, examples }) => (
             <Section key={name} id={entryId(name)} title={name} lead={description}>
               <Stack gap={6}>

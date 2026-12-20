@@ -13,6 +13,8 @@ export const ArrowRightIcon = /* @__PURE__ */ make(<path d="M5 12h14M13 6l6 6-6 
 export const ArrowUpRightIcon = /* @__PURE__ */ make(<path d="M7 7h10v10M7 17 17 7" />);
 /** Aprendizaje o lectura. */
 export const BookIcon = /* @__PURE__ */ make(<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20M8 7h8M8 11h6" />);
+/** Fecha. */
+export const CalendarIcon = /* @__PURE__ */ make(<><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></>);
 /** Listo o incluido. */
 export const CheckIcon = /* @__PURE__ */ make(<path d="M20 6 9 17l-5-5" />);
 /** Desplegar. */
@@ -31,6 +33,14 @@ export const MailIcon = /* @__PURE__ */ make(<><rect x="2" y="4" width="20" heig
 export const MenuIcon = /* @__PURE__ */ make(<path d="M4 7h16M4 12h16M4 17h16" />);
 /** Tema oscuro. */
 export const MoonIcon = /* @__PURE__ */ make(<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />);
+/** Más opciones. */
+export const MoreIcon = /* @__PURE__ */ make(<path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth="3" />);
+/** Agregar. */
+export const PlusIcon = /* @__PURE__ */ make(<path d="M5 12h14M12 5v14" />);
+/** Buscar. */
+export const SearchIcon = /* @__PURE__ */ make(<><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></>);
+/** Cuenta o persona. */
+export const UserIcon = /* @__PURE__ */ make(<><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></>);
 /** Formación. */
 export const SchoolIcon = /* @__PURE__ */ make(<path d="M22 10 12 5 2 10l10 5 10-5ZM6 12v5c3 2.5 9 2.5 12 0v-5M22 10v6" />);
 /** Tema claro. */

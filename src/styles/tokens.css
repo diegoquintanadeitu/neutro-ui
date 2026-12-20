@@ -75,6 +75,8 @@
   --nu-radius-badge: var(--nu-radius);
   --nu-border-width: 1px;
   --nu-shadow: none;
+  /* Lo que flota sobre la página: menús y avisos. */
+  --nu-shadow-float: 0 4px 16px rgb(0 0 0 / 0.2);
   --nu-shadow-button: none;
 
   /* Movimiento: corto y funcional. Solo corre si la persona no pidió menos movimiento. */
@@ -95,6 +97,7 @@
   --nu-sticky-top: 0px;
   --nu-sticky-side: 0px;
   --nu-z-sticky: 10;
+  --nu-z-toast: 50;
   --nu-z-skip: 100;
 }
 

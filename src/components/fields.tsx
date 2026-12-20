@@ -1,9 +1,9 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 import { ChevronDownIcon } from "../icons.js";
 import { cx } from "./cx.js";
 
-type FieldProps = {
+export type FieldProps = {
   /** Etiqueta visible. No se reemplaza con `placeholder`, que desaparece al escribir. */
   label: ReactNode;
   hint?: ReactNode;
@@ -14,7 +14,7 @@ type FieldProps = {
 type Control = { id?: string; required?: boolean; "aria-describedby"?: string };
 
 /** Ids y atributos que unen un control con su ayuda y su error (WCAG 1.3.1, 3.3.1 y 3.3.2). */
-function useField({ id, required, hint, error, "aria-describedby": describedBy }: Control & Pick<FieldProps, "hint" | "error">) {
+export function useField({ id, required, hint, error, "aria-describedby": describedBy }: Control & Pick<FieldProps, "hint" | "error">) {
   const auto = useId();
   const fieldId = id ?? auto;
   const hintId = hint ? `${fieldId}-hint` : undefined;
@@ -49,17 +49,32 @@ const FieldError = ({ id, children }: { id: string; children: ReactNode }) => (
   </div>
 );
 
-function Field({ label, hint, error, requiredText, className, field, children }: FieldProps & { className?: string; field: ReturnType<typeof useField>; children: ReactNode }) {
+export function Field({ label, hint, error, requiredText, className, field, children }: FieldProps & { className?: string; field: ReturnType<typeof useField>; children: ReactNode }) {
   return (
     <div className={cx("nu-field", className)}>
       <label className="nu-label" htmlFor={field.control.id}>
         {label}
-        {field.control.required && <Required text={requiredText} />}
+        {field.control.required && requiredText !== "" && <Required text={requiredText} />}
       </label>
       <Hint id={field.hintId}>{hint}</Hint>
       {children}
       <FieldError id={field.errorId}>{error}</FieldError>
     </div>
+  );
+}
+
+/** Varios controles con un nombre en común: opciones, o una fecha y su hora. */
+export function FieldGroup({ label, hint, error, requiredText, className, field, children }: FieldProps & { className?: string; field: ReturnType<typeof useField>; children: ReactNode }) {
+  return (
+    <fieldset className={cx("nu-field", className)} aria-describedby={field.control["aria-describedby"]}>
+      <legend className="nu-label">
+        {label}
+        {field.control.required && <Required text={requiredText} />}
+      </legend>
+      <Hint id={field.hintId}>{hint}</Hint>
+      {children}
+      <FieldError id={field.errorId}>{error}</FieldError>
+    </fieldset>
   );
 }
 
@@ -123,6 +138,76 @@ export function Checkbox({ label, hint, error, requiredText, className, ...rest 
   );
 }
 
+/** Encender o apagar algo que se aplica en el momento. Si hay que guardar después, va `Checkbox`. */
+export function Switch({ label, hint, error, className, ...rest }: Omit<CheckboxProps, "requiredText" | "required">) {
+  const field = useField({ ...rest, hint, error });
+  return (
+    <div className={cx("nu-field", className)}>
+      <label className="nu-choice">
+        {/* El estado sale del propio checkbox: agregar aria-checked podría contradecirlo. */}
+        {/* oxlint-disable-next-line jsx-a11y/role-has-required-aria-props */}
+        <input {...rest} {...field.control} type="checkbox" role="switch" className="nu-switch" />
+        <span>{label}</span>
+      </label>
+      <Hint id={field.hintId}>{hint}</Hint>
+      <FieldError id={field.errorId}>{error}</FieldError>
+    </div>
+  );
+}
+
+export type SliderProps = Omit<FieldProps, "requiredText"> & Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "onChange" | "value" | "defaultValue"> & {
+  value?: number;
+  defaultValue?: number;
+  onChange?: (value: number) => void;
+  /** Cómo se escribe y se lee el valor: `(v) => "$ " + v`. */
+  format?: (value: number) => string;
+};
+
+/** Elegir un valor aproximado dentro de un rango. Si importa el número exacto, va `TextField`. */
+export function Slider({ label, hint, error, className, value, defaultValue, min = 0, onChange, format = String, ...rest }: SliderProps) {
+  const field = useField({ ...rest, hint, error });
+  const [local, setLocal] = useState(defaultValue ?? Number(min));
+  const current = value ?? local;
+  return (
+    <div className={cx("nu-field", className)}>
+      <span className="nu-progress-head">
+        <label className="nu-label" htmlFor={field.control.id}>
+          {label}
+        </label>
+        <output htmlFor={field.control.id}>{format(current)}</output>
+      </span>
+      <Hint id={field.hintId}>{hint}</Hint>
+      <input
+        {...rest}
+        id={field.control.id}
+        aria-describedby={field.control["aria-describedby"]}
+        type="range"
+        className="nu-slider"
+        min={min}
+        value={current}
+        aria-valuetext={format(current)}
+        onChange={(e) => {
+          setLocal(e.target.valueAsNumber);
+          onChange?.(e.target.valueAsNumber);
+        }}
+      />
+      <FieldError id={field.errorId}>{error}</FieldError>
+    </div>
+  );
+}
+
+export type FileFieldProps = FieldProps & Omit<InputHTMLAttributes<HTMLInputElement>, "type">;
+
+/** Subir archivos. También se pueden soltar encima. Decí en `hint` qué formatos y tamaño se aceptan. */
+export function FileField({ label, hint, error, requiredText, className, ...rest }: FileFieldProps) {
+  const field = useField({ ...rest, hint, error });
+  return (
+    <Field {...{ label, hint, error, requiredText, className, field }}>
+      <input {...rest} {...field.control} type="file" className="nu-input nu-file" />
+    </Field>
+  );
+}
+
 export type RadioGroupProps = FieldProps & {
   name?: string;
   options: { value: string; label: ReactNode; disabled?: boolean }[];
@@ -138,12 +223,7 @@ export function RadioGroup({ label, hint, error, requiredText, name, options, va
   const field = useField({ required, hint, error });
   const groupName = name ?? field.control.id;
   return (
-    <fieldset className={cx("nu-field", className)} aria-describedby={field.control["aria-describedby"]}>
-      <legend className="nu-label">
-        {label}
-        {required && <Required text={requiredText} />}
-      </legend>
-      <Hint id={field.hintId}>{hint}</Hint>
+    <FieldGroup {...{ label, hint, error, requiredText, className, field }}>
       {options.map((o) => (
         <label key={o.value} className="nu-choice">
           <input
@@ -158,7 +238,6 @@ export function RadioGroup({ label, hint, error, requiredText, name, options, va
           <span>{o.label}</span>
         </label>
       ))}
-      <FieldError id={field.errorId}>{error}</FieldError>
-    </fieldset>
+    </FieldGroup>
   );
 }

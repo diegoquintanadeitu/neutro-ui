@@ -10,7 +10,9 @@
     // Safari deja de anunciar una lista cuando el CSS le saca las viñetas: role="list" se lo devuelve.
     "jsx-a11y/no-redundant-roles": ["error", { "ul": ["list"], "ol": ["list"] }],
     // Lo que se desplaza tiene que recibir foco para recorrerlo con las flechas (WCAG 2.1.1).
-    "jsx-a11y/no-noninteractive-tabindex": ["error", { "roles": ["region"], "tags": [] }],
+    "jsx-a11y/no-noninteractive-tabindex": ["error", { "roles": ["region", "tabpanel"], "tags": [] }],
+    // El patrón de WAI-ARIA para listas de sugerencias y calendarios.
+    "jsx-a11y/no-noninteractive-element-to-interactive-role": ["error", { "ul": ["listbox"], "li": ["option"], "table": ["grid"] }],
     // Sugerencia de estilo: <output> o <section> no siempre se anuncian igual que role="status" o "region".
     "jsx-a11y/prefer-tag-over-role": "off"
   },
