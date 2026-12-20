@@ -869,6 +869,16 @@ textarea.nu-input {
 .nu-nav:has([data-open]) {
   z-index: calc(var(--nu-z-sticky) + 1);
 }
+/* Dentro del contenido de otra (un ejemplo, una vista previa) no queda fija: fijas van solo las barras de la página.
+   Abierta queda sobre lo que sigue, pero debajo de esas barras. */
+.nu-sidebar-layout > :not(.nu-side) .nu-side {
+  position: relative;
+  top: auto;
+  z-index: auto;
+}
+.nu-sidebar-layout > :not(.nu-side) .nu-side:has(> [data-open]) {
+  z-index: 1;
+}
 /* Abierta flota sobre el contenido: si lo empujara, el salto a cada ancla quedaría corrido al cerrarse. */
 .nu-side > [id] {
   position: absolute;
