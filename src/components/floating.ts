@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect } from "react";
 import type { RefObject } from "react";
 
 type Ref = RefObject<HTMLElement | null>;
-type Align = "start" | "center" | "end";
+/** `right` va al costado; el resto, debajo. */
+type Align = "start" | "center" | "end" | "right";
 const GAP = 4;
 const MARGIN = 8;
 
@@ -12,6 +13,11 @@ function place(el: HTMLElement, from: HTMLElement, align: Align) {
   // Primero el ancho: de él depende el alto.
   el.style.setProperty("--anchor-width", `${a.width}px`);
   const { width, height } = el.getBoundingClientRect();
+  if (align === "right") {
+    el.style.top = `${a.top + a.height / 2 - height / 2}px`;
+    el.style.left = `${a.right + GAP}px`;
+    return;
+  }
   const below = a.bottom + GAP;
   const above = a.top - GAP - height;
   const left = align === "start" ? a.left : align === "end" ? a.right - width : a.left + a.width / 2 - width / 2;

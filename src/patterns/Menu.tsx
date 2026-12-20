@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { Button } from "../components/Button.js";
 import type { ButtonProps } from "../components/Button.js";
+import { Divider } from "../components/display.js";
 import { useFloating, useOutsidePress } from "../components/floating.js";
 
 export type MenuItem = { label: string; icon?: ReactNode; danger?: boolean; disabled?: boolean } & ({ onSelect: () => void; href?: never } | { href: string; onSelect?: never });
@@ -68,7 +69,7 @@ export function Menu({ label, items, iconOnly, icon, ...button }: MenuProps) {
       </Button>
       {open && (
         <div ref={list} id={id} role="menu" tabIndex={-1} aria-label={label} popover="manual" className="nu-popup nu-menu" onKeyDown={onKeyDown}>
-          {items.map((item) => {
+          {items.map((item, i) => {
             const props = { role: "menuitem", tabIndex: -1, "data-danger": item.danger ? "" : undefined, "aria-disabled": item.disabled || undefined } as const;
             const content = (
               <>
@@ -76,13 +77,12 @@ export function Menu({ label, items, iconOnly, icon, ...button }: MenuProps) {
                 {item.label}
               </>
             );
-            return item.href ? (
-              <a key={item.label} {...props} href={item.disabled ? undefined : item.href} onClick={() => setOpen(false)}>
+            const action = item.href ? (
+              <a {...props} href={item.disabled ? undefined : item.href} onClick={() => setOpen(false)}>
                 {content}
               </a>
             ) : (
               <button
-                key={item.label}
                 type="button"
                 {...props}
                 onClick={() => {
@@ -94,6 +94,13 @@ export function Menu({ label, items, iconOnly, icon, ...button }: MenuProps) {
               >
                 {content}
               </button>
+            );
+            return (
+              <Fragment key={item.label}>
+                {/* Lo que destruye algo va separado del resto: cuesta más tocarlo sin querer. */}
+                {item.danger && i > 0 && !items[i - 1].danger && <Divider />}
+                {action}
+              </Fragment>
             );
           })}
         </div>

@@ -10,13 +10,13 @@ type Base = HTMLAttributes<HTMLElement> & { as?: Tag };
 const listRole = (as: Tag) => (as === "ul" || as === "ol" ? { role: "list" } : {});
 
 export type ContainerProps = Base & {
-  /** `page` es el ancho de la página; `text`, el de una lectura cómoda. */
-  width?: "page" | "text";
+  /** `page` es el ancho de la página; `text`, el de una lectura cómoda; `full`, toda la pantalla. */
+  width?: "page" | "text" | "full";
 };
 
 /** Centra el contenido y le da un ancho máximo y aire a los costados. */
 export function Container({ as: T = "div", width = "page", className, ...rest }: ContainerProps) {
-  return <T {...rest} className={cx("nu-container", className)} data-width={width === "text" ? width : undefined} />;
+  return <T {...rest} className={cx("nu-container", className)} data-width={width === "page" ? undefined : width} />;
 }
 
 export type StackProps = Base & {

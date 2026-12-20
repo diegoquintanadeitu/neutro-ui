@@ -1,5 +1,5 @@
 import { Menu, Stack } from "../../src";
-import { DownloadIcon, MoreIcon, UserIcon } from "../../src/icons";
+import { BookIcon, ChevronLeftIcon, CloseIcon, DownloadIcon, LogOutIcon, MoreIcon, UserIcon } from "../../src/icons";
 import type { Entry } from "../entries";
 
 function Example1() {
@@ -9,9 +9,9 @@ function Example1() {
         label="Mi cuenta"
         icon={<UserIcon />}
         items={[
-          { label: "Pedidos", href: "#menu" },
-          { label: "Datos personales", href: "#textfield" },
-          { label: "Salir", onSelect: () => {} },
+          { label: "Pedidos", icon: <BookIcon />, href: "#menu" },
+          { label: "Datos personales", icon: <UserIcon />, href: "#textfield" },
+          { label: "Salir", icon: <LogOutIcon />, onSelect: () => {} },
         ]}
       />
       <Menu
@@ -19,10 +19,10 @@ function Example1() {
         icon={<MoreIcon />}
         iconOnly
         items={[
-          { label: "Ver detalle", href: "#card" },
+          { label: "Ver detalle", icon: <BookIcon />, href: "#card" },
           { label: "Descargar factura", icon: <DownloadIcon />, onSelect: () => {} },
-          { label: "Devolver", disabled: true, onSelect: () => {} },
-          { label: "Cancelar pedido", danger: true, onSelect: () => {} },
+          { label: "Devolver", icon: <ChevronLeftIcon />, disabled: true, onSelect: () => {} },
+          { label: "Cancelar pedido", icon: <CloseIcon />, danger: true, onSelect: () => {} },
         ]}
       />
     </Stack>
@@ -31,15 +31,15 @@ function Example1() {
 
 export default {
   name: "Menu",
-  builtWith: ["Button"],
-  description: "Botón que abre una lista de acciones. Se recorre con las flechas, con una letra y se cierra con Escape.",
+  builtWith: ["Button", "Divider"],
+  description: "Botón que abre una lista de acciones. Las que destruyen algo quedan separadas. Se recorre con las flechas, con una letra y se cierra con Escape.",
   code: `<Menu
   label="Acciones del pedido"
   icon={<MoreIcon />}
   iconOnly
   items={[
-    { label: "Ver detalle", href: "/pedidos/1042" },
-    { label: "Cancelar pedido", danger: true, onSelect: cancel },
+    { label: "Ver detalle", icon: <BookIcon />, href: "/pedidos/1042" },
+    { label: "Cancelar pedido", icon: <CloseIcon />, danger: true, onSelect: cancel },
   ]}
 />`,
   examples: [

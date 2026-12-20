@@ -140,3 +140,8 @@ describe("bases", () => {
     expect(screen.getByRole("list", { name: "Redes" }).getAttribute("role")).toBe("list");
   });
 });
+
+it("Table con rowActions: la columna de acciones conserva su título para quien la escucha", () => {
+  render(<Table label="Webs" head={["Web", "Acciones"]} rowActions><tr><td>Uno</td><td><Button>Editar</Button></td></tr></Table>);
+  expect(screen.getByRole("columnheader", { name: "Acciones" })).toBeTruthy();
+});

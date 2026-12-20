@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Footer, NavBar, SideNav } from "../src";
+import { HomeIcon } from "../src/icons";
 
 afterEach(() => {
   cleanup();
@@ -50,6 +51,25 @@ describe("SideNav", () => {
     await userEvent.click(button);
     await userEvent.click(screen.getByRole("link", { name: "Dos" }));
     expect(button.getAttribute("aria-expanded")).toBe("false");
+  });
+});
+
+describe("SideNav plegable", () => {
+  it("al plegarse conserva el foco y el nombre de cada opción, y avisa la elección", async () => {
+    const onCollapsedChange = vi.fn();
+    const { container } = render(<SideNav label="Panel" collapsible onCollapsedChange={onCollapsedChange} groups={[{ items: [{ href: "/", label: "Inicio", icon: <HomeIcon />, current: true }] }]} />);
+    await userEvent.click(screen.getByRole("button", { name: "Plegar menú" }));
+    expect(onCollapsedChange).toHaveBeenLastCalledWith(true);
+    expect(container.querySelector("nav")!.hasAttribute("data-collapsed")).toBe(true);
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Desplegar menú" }));
+    expect(screen.getByRole("link", { name: "Inicio" })).toBeTruthy();
+    await userEvent.keyboard("{Enter}");
+    expect(onCollapsedChange).toHaveBeenLastCalledWith(false);
+  });
+
+  it("puede empezar plegado", () => {
+    render(<SideNav label="Panel" collapsible defaultCollapsed groups={[{ items: [{ href: "/", label: "Inicio" }] }]} />);
+    expect(screen.getByRole("button", { name: "Desplegar menú" })).toBeTruthy();
   });
 });
 

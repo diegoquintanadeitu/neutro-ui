@@ -10,8 +10,9 @@
   line-height: var(--nu-line-height);
 }
 
-:where([class^="nu-"], [class*=" nu-"]),
-:where([class^="nu-"], [class*=" nu-"])::before {
+/* También lo de adentro: un enlace y un botón con el mismo padding tienen que medir lo mismo. */
+:where(.nu-root *, [class^="nu-"], [class*=" nu-"]),
+:where(.nu-root *, [class^="nu-"], [class*=" nu-"])::before {
   box-sizing: border-box;
 }
 
@@ -78,6 +79,9 @@
 }
 .nu-container[data-width="text"] {
   max-width: calc(var(--nu-measure) + var(--nu-space-4) * 2);
+}
+.nu-container[data-width="full"] {
+  max-width: none;
 }
 .nu-container:focus {
   outline: none;
@@ -225,8 +229,11 @@
   box-shadow: none;
   color: inherit;
 }
-.nu-btn:is([data-variant="danger"], [data-variant="ghost"]):hover {
+.nu-btn[data-variant="danger"]:hover {
   text-decoration: underline;
+}
+.nu-btn[data-variant="ghost"]:is(:hover, [aria-expanded="true"]) {
+  background: var(--nu-surface-2);
 }
 .nu-btn[aria-pressed="true"] {
   border-color: var(--nu-text);
@@ -668,6 +675,8 @@ textarea.nu-input {
 
 /* ── Table y CodeBlock ── */
 .nu-table {
+  /* Contiene al texto solo para lectores: si no, se escapa y ensancha la página. */
+  position: relative;
   overflow-x: auto;
 }
 .nu-table table {
@@ -684,6 +693,15 @@ textarea.nu-input {
 .nu-table th {
   font-weight: var(--nu-weight-medium);
   white-space: nowrap;
+}
+.nu-table small {
+  display: block;
+  color: var(--nu-muted);
+  font-size: var(--nu-text-sm);
+}
+.nu-table[data-row-actions] tr > :last-child {
+  width: 1%;
+  text-align: end;
 }
 .nu-code {
   margin: 0;
@@ -717,9 +735,13 @@ textarea.nu-input {
   border-bottom: var(--nu-border-width) solid var(--nu-border);
   background: var(--nu-bg);
 }
+.nu-nav[data-width="full"] {
+  padding-inline: var(--nu-space-4);
+}
 .nu-nav a {
   display: inline-flex;
   align-items: center;
+  gap: var(--nu-space-2);
   min-height: var(--nu-target);
   color: var(--nu-text);
   text-decoration: none;
@@ -824,6 +846,7 @@ textarea.nu-input {
 .nu-side a {
   display: flex;
   align-items: center;
+  gap: var(--nu-space-3);
   min-height: var(--nu-target);
   padding-inline: var(--nu-space-3);
   border-inline-start: 3px solid transparent;
@@ -831,16 +854,32 @@ textarea.nu-input {
   text-decoration: none;
 }
 .nu-side a:hover {
-  text-decoration: underline;
+  background: var(--nu-surface-2);
 }
 .nu-side a:focus-visible {
   outline: var(--nu-focus-width) solid var(--nu-focus);
   outline-offset: calc(var(--nu-focus-width) * -1);
 }
 .nu-side a[aria-current] {
+  background: var(--nu-surface-2);
   border-color: var(--nu-accent);
   color: var(--nu-accent);
   font-weight: var(--nu-weight-medium);
+}
+.nu-side .nu-tooltip-anchor {
+  display: flex;
+}
+.nu-side .nu-tooltip-anchor > a {
+  flex: 1;
+}
+.nu-side:not([data-collapsed]) .nu-tooltip {
+  display: none;
+}
+.nu-side-toggle .nu-btn {
+  justify-content: flex-start;
+  width: 100%;
+  gap: var(--nu-space-3);
+  padding-inline: calc(var(--nu-space-3) + 3px);
 }
 .nu-sidebar-layout > * {
   min-width: 0;
@@ -849,12 +888,27 @@ textarea.nu-input {
   :root:has(.nu-side) {
     --nu-sticky-side: var(--nu-bar-height);
   }
+  /* Plegar es para pantallas grandes: acá el menú ya se abre y se cierra. */
+  .nu-side-toggle,
+  .nu-side .nu-tooltip {
+    display: none;
+  }
 }
 @media (min-width: 56rem) {
   .nu-sidebar-layout {
     display: grid;
     grid-template-columns: 13rem minmax(0, 1fr);
     gap: var(--nu-space-8);
+  }
+  .nu-sidebar-layout[data-width="full"] {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0;
+    padding-inline: 0;
+  }
+  .nu-sidebar-layout[data-width="full"] > :not(.nu-side) {
+    width: 100%;
+    max-width: calc(var(--nu-max-width) + var(--nu-space-7) * 2);
+    padding-inline: var(--nu-space-7);
   }
   .nu-side {
     align-self: start;
@@ -875,6 +929,54 @@ textarea.nu-input {
     overflow: visible;
     padding: 0;
     border: 0;
+  }
+  /* Pegada al borde: ocupa todo el alto y el botón de plegar queda al pie. */
+  .nu-sidebar-layout[data-width="full"] > .nu-side {
+    display: flex;
+    width: 15rem;
+    height: calc(100vh - var(--nu-sticky-top));
+    padding: var(--nu-space-4) var(--nu-space-2);
+    border-inline-end: var(--nu-border-width) solid var(--nu-border);
+  }
+  .nu-sidebar-layout[data-width="full"] > .nu-side > [id] {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .nu-side-toggle {
+    margin-top: auto;
+    padding-top: var(--nu-space-4);
+  }
+  .nu-side[data-collapsed],
+  .nu-sidebar-layout[data-width="full"] > .nu-side[data-collapsed] {
+    width: calc(var(--nu-target) + var(--nu-space-2) * 2 + var(--nu-border-width));
+  }
+  .nu-side[data-collapsed] :is(a, .nu-btn) {
+    justify-content: center;
+    width: var(--nu-target);
+    padding-inline: 0;
+  }
+  .nu-side[data-collapsed] a {
+    /* El ícono queda centrado aunque la marca de la izquierda ocupe lugar. */
+    border-inline-end: 3px solid transparent;
+  }
+  .nu-side[data-collapsed] .nu-side-title {
+    display: none;
+  }
+  .nu-side[data-collapsed] > [id] > div + div:not(.nu-side-toggle) {
+    margin-top: var(--nu-space-3);
+    padding-top: var(--nu-space-3);
+    border-top: var(--nu-border-width) solid var(--nu-border);
+  }
+  /* Sin texto a la vista, pero sigue siendo el nombre de la opción. */
+  .nu-side[data-collapsed] :is(a, .nu-btn) > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
@@ -950,11 +1052,12 @@ textarea.nu-input {
   border: var(--nu-border-width) solid var(--nu-border-control);
   border-radius: var(--nu-radius);
 }
+/* El aire alrededor deja ver entero el borde de la opción enfocada. */
 .nu-popup {
   max-width: calc(100vw - var(--nu-space-4));
   max-height: min(20rem, 60vh);
   overflow-y: auto;
-  padding: var(--nu-space-1) 0;
+  padding: var(--nu-space-1);
   background: var(--nu-surface);
   box-shadow: var(--nu-shadow-float);
   color: var(--nu-text);
@@ -972,8 +1075,9 @@ textarea.nu-input {
   gap: var(--nu-space-3);
   width: 100%;
   min-height: var(--nu-target);
-  padding: var(--nu-space-2) var(--nu-space-4);
+  padding: var(--nu-space-2) var(--nu-space-3);
   border: 0;
+  border-radius: var(--nu-radius);
   background: none;
   color: inherit;
   font: inherit;
@@ -986,8 +1090,14 @@ textarea.nu-input {
 }
 :is(.nu-options > [role="option"], .nu-menu > [role="menuitem"]):is(:hover, :focus, [data-active]):not([aria-disabled]) {
   background: var(--nu-surface-2);
+}
+/* Con el mouse alcanza el fondo; el anillo es para el teclado. */
+:is(.nu-options > [data-active], .nu-menu > [role="menuitem"]:focus-visible) {
   outline: 2px solid var(--nu-focus);
   outline-offset: -2px;
+}
+.nu-menu > .nu-divider {
+  margin-block: var(--nu-space-1);
 }
 .nu-options > [aria-selected="true"] {
   font-weight: var(--nu-weight-medium);
@@ -1271,6 +1381,21 @@ textarea.nu-input {
   height: 100%;
   object-fit: cover;
 }
+.nu-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nu-space-1);
+}
+.nu-stat > :not(strong) {
+  color: var(--nu-muted);
+  font-size: var(--nu-text-sm);
+}
+.nu-stat > strong {
+  font-family: var(--nu-font-heading);
+  font-size: var(--nu-text-2xl);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
 .nu-divider {
   width: 100%;
   margin: 0;
@@ -1320,6 +1445,9 @@ div.nu-divider::after {
 @media (prefers-reduced-motion: no-preference) {
   :is(.nu-btn, .nu-input, .nu-nav a) {
     transition: border-color var(--nu-duration-fast) var(--nu-ease), background-color var(--nu-duration-fast) var(--nu-ease), color var(--nu-duration-fast) var(--nu-ease);
+  }
+  .nu-side[data-collapsible] {
+    transition: width var(--nu-duration-base) var(--nu-ease);
   }
   .nu-acc-button > .nu-icon {
     transition: transform var(--nu-duration-base) var(--nu-ease);

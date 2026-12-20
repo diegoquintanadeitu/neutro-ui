@@ -45,6 +45,24 @@ export const UserIcon = /* @__PURE__ */ make(<><path d="M19 21v-2a4 4 0 0 0-4-4H
 export const SchoolIcon = /* @__PURE__ */ make(<path d="M22 10 12 5 2 10l10 5 10-5ZM6 12v5c3 2.5 9 2.5 12 0v-5M22 10v6" />);
 /** Tema claro. */
 export const SunIcon = /* @__PURE__ */ make(<><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></>);
+/** Copiar. */
+export const CopyIcon = /* @__PURE__ */ make(<><rect x="8" y="8" width="14" height="14" rx="2" /><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2" /></>);
+/** Editar. */
+export const EditIcon = /* @__PURE__ */ make(<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5ZM15 5l4 4" />);
+/** Sitio web o idioma. */
+export const GlobeIcon = /* @__PURE__ */ make(<><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" /></>);
+/** Inicio. */
+export const HomeIcon = /* @__PURE__ */ make(<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />);
+/** Cerrar la sesión. */
+export const LogOutIcon = /* @__PURE__ */ make(<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />);
+/** Plegar o desplegar el menú lateral. */
+export const PanelLeftIcon = /* @__PURE__ */ make(<><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M9 3v18" /></>);
+/** Ajustes. */
+export const SettingsIcon = /* @__PURE__ */ make(<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4" />);
+/** Eliminar. */
+export const TrashIcon = /* @__PURE__ */ make(<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6" />);
+/** Equipo o personas. */
+export const UsersIcon = /* @__PURE__ */ make(<><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /><circle cx="9" cy="7" r="4" /></>);
 
 // Logos de otras marcas: solo para enlazar a ese servicio.
 export const GitHubIcon = /* @__PURE__ */ make(<><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></>);

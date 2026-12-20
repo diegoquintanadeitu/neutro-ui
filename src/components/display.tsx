@@ -1,8 +1,16 @@
 import { useId, useState } from "react";
 import type { ReactNode } from "react";
 
+export type AvatarProps = {
+  name: string;
+  src?: string;
+  size?: "sm" | "md" | "lg";
+  /** El nombre ya está escrito al lado: no se lee dos veces. */
+  decorative?: boolean;
+};
+
 /** Foto de una persona o marca. Sin foto, o si no carga, muestra las iniciales. */
-export function Avatar({ name, src, size = "md" }: { name: string; src?: string; size?: "sm" | "md" | "lg" }) {
+export function Avatar({ name, src, size = "md", decorative }: AvatarProps) {
   const [failed, setFailed] = useState(false);
   const initials = name
     .split(/\s+/)
@@ -12,9 +20,20 @@ export function Avatar({ name, src, size = "md" }: { name: string; src?: string;
     .join("")
     .toUpperCase();
   return (
-    <span className="nu-avatar" data-size={size === "md" ? undefined : size} role="img" aria-label={name}>
+    <span className="nu-avatar" data-size={size === "md" ? undefined : size} {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": name })}>
       {src && !failed ? <img src={src} alt="" onError={() => setFailed(true)} /> : initials}
     </span>
+  );
+}
+
+/** Un número importante y qué mide. `detail` le da contexto: contra qué se compara o de cuándo es. */
+export function Stat({ label, value, detail }: { label: ReactNode; value: ReactNode; detail?: ReactNode }) {
+  return (
+    <div className="nu-stat">
+      <span>{label}</span>
+      <strong>{value}</strong>
+      {detail && <small>{detail}</small>}
+    </div>
   );
 }
 

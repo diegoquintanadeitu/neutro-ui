@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Button } from "../components/Button.js";
 import { CloseIcon, MenuIcon } from "../icons.js";
 
-export type NavItem = { href: string; label: ReactNode; current?: boolean };
+export type NavItem = { href: string; label: ReactNode; current?: boolean; icon?: ReactNode };
 
 export type NavBarProps = {
   brand: ReactNode;
@@ -15,18 +15,20 @@ export type NavBarProps = {
   actions?: ReactNode;
   /** Queda fija arriba. Los saltos a un ancla y SideNav se corren solos para no quedar tapados. */
   sticky?: boolean;
+  /** `full` llega a los bordes de la pantalla, para una aplicación con menú lateral. */
+  width?: "page" | "full";
 };
 
 /**
  * Barra de navegación. En pantallas chicas las opciones van en un menú que se cierra al elegir una o con
  * Escape, y devuelve el foco al botón.
  */
-export function NavBar({ brand, brandHref = "/", items = [], label = "Principal", menuText = "Menú", actions, sticky }: NavBarProps) {
+export function NavBar({ brand, brandHref = "/", items = [], label = "Principal", menuText = "Menú", actions, sticky, width }: NavBarProps) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const listId = useId();
   return (
-    <header className="nu-nav" data-sticky={sticky ? "" : undefined}>
+    <header className="nu-nav" data-sticky={sticky ? "" : undefined} data-width={width === "full" ? width : undefined}>
       <a className="nu-nav-brand" href={brandHref}>
         {brand}
       </a>
@@ -48,6 +50,7 @@ export function NavBar({ brand, brandHref = "/", items = [], label = "Principal"
             {items.map((item) => (
               <li key={item.href}>
                 <a href={item.href} aria-current={item.current ? "page" : undefined} onClick={() => setOpen(false)}>
+                  {item.icon}
                   {item.label}
                 </a>
               </li>

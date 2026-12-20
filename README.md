@@ -39,7 +39,7 @@ import "neutro-ui/styles.css";
   `FileField` · `CopyField`
 - **Fechas:** `DatePicker` · `DateTimePicker` · `DateRangePicker` · `Calendar`
 - **Composición:** `Container` · `Stack` · `Grid` · `Section` · `PageHeader` · `SidebarLayout` · `Heading` · `Divider`
-- **Contenido:** `Card` · `CardHeader` · `Badge` · `Avatar` · `TagList` · `Table` · `Timeline` · `Accordion` · `Tabs` ·
+- **Contenido:** `Card` · `CardHeader` · `Badge` · `Avatar` · `Stat` · `TagList` · `Table` · `Timeline` · `Accordion` · `Tabs` ·
   `CodeBlock`
 - **Avisos y espera:** `Alert` · `ToastProvider` y `useToast` · `Dialog` · `ConfirmDialog` · `Drawer` · `Tooltip` ·
   `EmptyState` · `Loading` · `Progress` · `Skeleton`

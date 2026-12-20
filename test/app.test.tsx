@@ -49,6 +49,12 @@ describe("Menu", () => {
     expect(document.activeElement).toBe(button);
   });
 
+  it("separa lo que destruye algo", async () => {
+    const { button } = setup();
+    await userEvent.click(button);
+    expect(screen.getByRole("separator").nextElementSibling).toBe(screen.getByRole("menuitem", { name: "Eliminar" }));
+  });
+
   it("al elegir se cierra y devuelve el foco antes de actuar; afuera también se cierra", async () => {
     const { button, onDelete } = setup();
     onDelete.mockImplementation(() => expect(document.activeElement).toBe(button));

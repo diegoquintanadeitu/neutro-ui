@@ -14,7 +14,7 @@ function Example1() {
 function Example2() {
   return (
     <Stack direction="row" gap={4}>
-      <Avatar name="Bruno Díaz" />
+      <Avatar name="Bruno Díaz" decorative />
       <Stack gap={1}>
         <strong>Bruno Díaz</strong>
         <span>Administra el equipo</span>
@@ -25,7 +25,7 @@ function Example2() {
 
 export default {
   name: "Avatar",
-  description: "Foto de una persona o marca. Sin foto, o si no carga, muestra las iniciales.",
+  description: "Foto de una persona o marca. Sin foto, o si no carga, muestra las iniciales. Con decorative no repite un nombre que ya está escrito al lado.",
   code: `<Avatar name="Ana Pérez" src={user.photo} />`,
   examples: [
     { title: "Tamaños", Example: Example1 },

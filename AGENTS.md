@@ -19,7 +19,8 @@ negocio y su tema (variables CSS). Si un producto necesita CSS para armar una pa
 7. **Textos en español** rioplatense por defecto y siempre reemplazables con props.
 8. **Sin lógica de negocio:** nada de pedidos a servidores, rutas ni datos de un producto.
 9. **Base y compuestos.** `src/components/` tiene las piezas; `src/patterns/`, lo que se arma con ellas (Footer,
-   SideNav). Un compuesto reutiliza piezas ya probadas antes que crear estilos, y la base nunca importa un compuesto.
+   SideNav). Un compuesto reutiliza piezas ya probadas antes que crear estilos: no se duplica código que ya existe.
+   Si una página de ejemplo se ve mal, se corrige el componente y no la página. La base nunca importa un compuesto.
 10. Se agrega lo que un producto necesita y sirve a más de uno, de a un componente.
 
 ## Un componente está listo cuando

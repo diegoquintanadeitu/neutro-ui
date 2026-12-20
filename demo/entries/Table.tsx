@@ -9,7 +9,7 @@ const INVOICES = [
 
 function Example1() {
   return (
-    <Table label="Facturas" head={["Número", "Fecha", "Total", "Estado", "Acciones"]}>
+    <Table label="Facturas" head={["Número", "Fecha", "Total", "Estado", "Acciones"]} rowActions>
       {INVOICES.map((i) => (
         <tr key={i.id}>
           <td>{i.id}</td>
@@ -31,7 +31,7 @@ function Example1() {
 
 export default {
   name: "Table",
-  description: "Datos en filas y columnas. Si no entra se desplaza sola, sin mover la página.",
+  description: "Datos en filas y columnas. Si no entra se desplaza sola, sin mover la página. Con rowActions la última columna queda para los botones.",
   code: `<Table label="Facturas" head={["Número", "Fecha", "Total", "Estado"]}>
   <tr><td>A-0231</td><td>1 mar 2026</td><td>$ 24.000</td><td>Pagada</td></tr>
 </Table>`,

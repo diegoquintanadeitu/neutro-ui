@@ -1,4 +1,5 @@
 import { Card, SidebarLayout, SideNav } from "../../src";
+import { HomeIcon, SettingsIcon, UsersIcon } from "../../src/icons";
 import type { Entry } from "../entries";
 
 function Example1() {
@@ -31,11 +32,29 @@ function Example1() {
   );
 }
 
+function Example2() {
+  return (
+    <SideNav
+      label="Panel"
+      collapsible
+      groups={[
+        {
+          items: [
+            { href: "#stat", label: "Inicio", icon: <HomeIcon />, current: true },
+            { href: "#avatar", label: "Personas", icon: <UsersIcon /> },
+            { href: "#switch", label: "Ajustes", icon: <SettingsIcon /> },
+          ],
+        },
+      ]}
+    />
+  );
+}
+
 export default {
   name: "SideNav",
   also: ["SidebarLayout"],
-  builtWith: ["Container", "Button", "Icon"],
-  description: "Navegación lateral. Si enlaza a secciones de la misma página marca sola la que se está leyendo. En pantallas chicas es una lista desplegable. SidebarLayout la pone al costado del contenido.",
+  builtWith: ["Container", "Button", "Tooltip", "Icon"],
+  description: "Navegación lateral. Si enlaza a secciones de la misma página marca sola la que se está leyendo. En pantallas chicas es una lista desplegable. Con collapsible se pliega y deja solo los íconos. SidebarLayout la pone al costado del contenido y, con width=\"full\", pegada al borde, como en el ejemplo de panel.",
   code: `<SidebarLayout
   sidebar={
     <SideNav
@@ -46,5 +65,5 @@ export default {
 >
   <main id="contenido">…</main>
 </SidebarLayout>`,
-  examples: [{ title: "Cuenta de una tienda", Example: Example1 }],
+  examples: [{ title: "Cuenta de una tienda", Example: Example1 }, { title: "Plegable, con íconos", Example: Example2 }],
 } satisfies Entry;

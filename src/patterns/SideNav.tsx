@@ -1,7 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { Button } from "../components/Button.js";
-import { ChevronDownIcon, CloseIcon } from "../icons.js";
+import { Tooltip } from "../components/Tooltip.js";
+import { ChevronDownIcon, CloseIcon, PanelLeftIcon } from "../icons.js";
 import type { NavItem } from "./NavBar.js";
 
 export type SideNavProps = {
@@ -11,6 +12,13 @@ export type SideNavProps = {
   groups: { title?: ReactNode; items: NavItem[] }[];
   /** Texto del botón que la abre en pantallas chicas. */
   menuText?: string;
+  /** En pantallas grandes se puede plegar y deja solo los íconos: cada opción necesita `icon`. */
+  collapsible?: boolean;
+  defaultCollapsed?: boolean;
+  /** Para recordar la elección de la persona. */
+  onCollapsedChange?: (collapsed: boolean) => void;
+  collapseText?: string;
+  expandText?: string;
 };
 
 /** La sección que se está leyendo, entre las que enlazan los `#ancla`. */
@@ -46,7 +54,13 @@ function useCurrentSection(hrefs: string) {
  * Navegación lateral. Con enlaces a secciones de la misma página marca sola la que se está leyendo; con enlaces
  * a otras páginas se marca con `current`. En pantallas chicas es una lista desplegable.
  */
-export function SideNav({ label, groups, menuText = label }: SideNavProps) {
+export function SideNav({ label, groups, menuText = label, collapsible, defaultCollapsed = false, onCollapsedChange, collapseText = "Plegar menú", expandText = "Desplegar menú" }: SideNavProps) {
+  const [folded, setFolded] = useState(defaultCollapsed);
+  const collapsed = !!collapsible && folded;
+  const toggleText = collapsed ? expandText : collapseText;
+  // Plegada, el nombre de cada opción se ve al pasar el mouse o enfocarla. Se envuelve siempre, y no solo plegada,
+  // para que el botón de plegar no se vuelva a montar y pierda el foco; desplegada la esconde el CSS.
+  const named = (text: ReactNode, control: ReactElement<object>) => (collapsible ? <Tooltip text={text} side="right" isName>{control}</Tooltip> : control);
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const id = useId();
@@ -71,6 +85,8 @@ export function SideNav({ label, groups, menuText = label }: SideNavProps) {
       ref={nav}
       className="nu-side"
       aria-label={label}
+      data-collapsible={collapsible ? "" : undefined}
+      data-collapsed={collapsed ? "" : undefined}
       onKeyDown={(e) => {
         if (e.key !== "Escape" || !open) return;
         setOpen(false);
@@ -91,14 +107,35 @@ export function SideNav({ label, groups, menuText = label }: SideNavProps) {
             <ul role="list" aria-labelledby={group.title ? `${id}-${g}` : undefined}>
               {group.items.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} aria-current={item.current ? "page" : item.href === section ? "location" : undefined} onClick={() => setOpen(false)}>
-                    {item.label}
-                  </a>
+                  {named(
+                    item.label,
+                    <a href={item.href} aria-current={item.current ? "page" : item.href === section ? "location" : undefined} onClick={() => setOpen(false)}>
+                      {item.icon}
+                      <span>{item.label}</span>
+                    </a>,
+                  )}
                 </li>
               ))}
             </ul>
           </div>
         ))}
+        {collapsible && (
+          <div className="nu-side-toggle">
+            {named(
+              toggleText,
+              <Button
+                variant="ghost"
+                icon={<PanelLeftIcon />}
+                onClick={() => {
+                  setFolded(!collapsed);
+                  onCollapsedChange?.(!collapsed);
+                }}
+              >
+                <span>{toggleText}</span>
+              </Button>,
+            )}
+          </div>
+        )}
       </div>
     </nav>
   );
