@@ -76,7 +76,11 @@ export function CalendarPopup({ anchor, label, disabled, onPick, ...calendar }: 
   const trigger = useRef<HTMLButtonElement>(null);
   const popup = useRef<HTMLDivElement>(null);
   const id = useId();
-  useFloating(open, anchor, popup);
+  const away = () => {
+    if (popup.current?.contains(document.activeElement)) trigger.current?.focus({ preventScroll: true });
+    setOpen(false);
+  };
+  useFloating(open, anchor, popup, "start", away);
   useOutsidePress(open, () => setOpen(false), trigger, popup);
   const close = () => {
     setOpen(false);

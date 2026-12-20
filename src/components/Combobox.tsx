@@ -33,7 +33,7 @@ export function Combobox({ label, hint, error, requiredText, options, value, def
   const [active, setActive] = useState(-1);
   const box = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLUListElement>(null);
-  useFloating(open, box, list);
+  useFloating(open, box, list, "start", () => setOpen(false));
 
   const shown = query ? options.filter((o) => plain(o.label).includes(plain(query))) : options;
   const choose = (next: string) => {

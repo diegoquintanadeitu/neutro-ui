@@ -42,3 +42,20 @@ it("si se achica estando arriba, sigue pegado al ancla y del mismo lado", () => 
   expect(popup.style.top).toBe("546px");
   vi.unstubAllGlobals();
 });
+
+it("se cierra si al desplazarse lo que lo abrió queda tapado por una barra fija", () => {
+  window.innerHeight = 768;
+  document.documentElement.style.scrollPaddingTop = "60px";
+  const anchor = document.createElement("button");
+  const popup = document.createElement("ul");
+  anchor.getBoundingClientRect = box(300, 40);
+  popup.getBoundingClientRect = box(0, 100);
+  let closed = 0;
+  renderHook(() => useFloating(true, { current: anchor }, { current: popup }, "start", () => closed++));
+  window.dispatchEvent(new Event("scroll"));
+  expect(closed).toBe(0);
+  anchor.getBoundingClientRect = box(30, 40);
+  window.dispatchEvent(new Event("scroll"));
+  expect(closed).toBe(1);
+  document.documentElement.style.scrollPaddingTop = "";
+});

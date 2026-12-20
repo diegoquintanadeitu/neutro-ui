@@ -98,9 +98,13 @@
   /* Cuánto tapan arriba las barras fijas: lo suma solo cada una que se usa. */
   --nu-sticky-top: 0px;
   --nu-sticky-side: 0px;
-  --nu-z-sticky: 10;
-  --nu-z-toast: 50;
-  --nu-z-skip: 100;
+  /* Capas, de abajo hacia arriba. Encima de todas, la capa superior del navegador: ventanas, menús, listas,
+     calendarios y tooltips, que se cierran si lo que los abrió queda tapado por una barra fija. */
+  --nu-z-raised: 1; /* algo abierto dentro del contenido, sobre lo que le sigue */
+  --nu-z-sticky: 10; /* barras fijas */
+  --nu-z-sticky-top: 11; /* la barra principal, y una barra con su menú abierto */
+  --nu-z-toast: 50; /* avisos */
+  --nu-z-skip: 100; /* "Saltar al contenido" */
 }
 
 /* Claro u oscuro según el sistema, salvo que se fuerce con data-scheme en <html>. */

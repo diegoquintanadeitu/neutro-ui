@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import type { RefObject } from "react";
 
 type Ref = RefObject<HTMLElement | null>;
@@ -32,11 +32,25 @@ function place(el: HTMLElement, from: HTMLElement, align: Align, stayAbove: bool
   return goesAbove;
 }
 
+/** Si lo que abrió el desplegable quedó tapado por las barras fijas (o fuera de la pantalla) al desplazarse. */
+function hidden(from: HTMLElement) {
+  const a = from.getBoundingClientRect();
+  const covered = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const middle = a.top + a.height / 2;
+  return middle < covered || middle > window.innerHeight;
+}
+
 /**
  * Muestra `floating` pegado a `anchor`, en la capa superior del navegador (Popover API): ni una tabla con
- * desplazamiento ni un z-index lo tapan. Va abajo y, si no entra, arriba.
+ * desplazamiento ni un z-index lo tapan. Va abajo y, si no entra, arriba. Como está por encima de todo, si al
+ * desplazarse `anchor` queda tapado por una barra fija avisa con `onAway`, para cerrarlo.
  */
-export function useFloating(open: boolean, anchor: Ref, floating: Ref, align: Align = "start") {
+export function useFloating(open: boolean, anchor: Ref, floating: Ref, align: Align = "start", onAway?: () => void) {
+  // Siempre el último aviso, sin volver a ubicar el desplegable cada vez que cambia.
+  const away = useRef(onAway);
+  useLayoutEffect(() => {
+    away.current = onAway;
+  });
   useLayoutEffect(() => {
     const el = floating.current;
     const from = anchor.current;
@@ -47,6 +61,12 @@ export function useFloating(open: boolean, anchor: Ref, floating: Ref, align: Al
       above = place(el, from, align, false);
     };
     update();
+    const scrolled = (e: Event) => {
+      // La lista que se desplaza por dentro no mueve al ancla.
+      if (e.target instanceof Node && el.contains(e.target)) return;
+      if (away.current && hidden(from)) return away.current();
+      update();
+    };
     // Si cambia de tamaño (una lista que se filtra) sigue pegado al ancla, y del mismo lado: no salta mientras se escribe.
     const resized = new ResizeObserver(() => {
       above = place(el, from, align, above);
@@ -54,11 +74,11 @@ export function useFloating(open: boolean, anchor: Ref, floating: Ref, align: Al
     resized.observe(el);
     resized.observe(from);
     // `true`: también cuando se desplaza un contenedor de adentro de la página.
-    window.addEventListener("scroll", update, true);
+    window.addEventListener("scroll", scrolled, true);
     window.addEventListener("resize", update);
     return () => {
       resized.disconnect();
-      window.removeEventListener("scroll", update, true);
+      window.removeEventListener("scroll", scrolled, true);
       window.removeEventListener("resize", update);
       if (el.isConnected) el.hidePopover?.();
     };

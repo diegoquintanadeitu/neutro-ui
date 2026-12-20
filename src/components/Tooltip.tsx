@@ -20,7 +20,7 @@ export function Tooltip({ text, side = "bottom", isName, children }: TooltipProp
   const anchor = useRef<HTMLSpanElement>(null);
   const tip = useRef<HTMLSpanElement>(null);
   const id = useId();
-  useFloating(open, anchor, tip, side === "right" ? "right" : "center");
+  useFloating(open, anchor, tip, side === "right" ? "right" : "center", () => setOpen(false));
   return (
     // Solo escucha al control de adentro, que es el que recibe el foco.
     // oxlint-disable-next-line jsx-a11y/no-static-element-interactions

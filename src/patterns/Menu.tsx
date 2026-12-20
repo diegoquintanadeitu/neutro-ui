@@ -21,7 +21,12 @@ export function Menu({ label, items, iconOnly, icon, ...button }: MenuProps) {
   const trigger = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const id = useId();
-  useFloating(!!open, trigger, list, "end");
+  // Si el botón queda tapado al desplazarse, se cierra; el foco vuelve a él sin mover la página.
+  const away = () => {
+    if (list.current?.contains(document.activeElement)) trigger.current?.focus({ preventScroll: true });
+    setOpen(false);
+  };
+  useFloating(!!open, trigger, list, "end", away);
   useOutsidePress(!!open, () => setOpen(false), trigger, list);
 
   useEffect(() => {

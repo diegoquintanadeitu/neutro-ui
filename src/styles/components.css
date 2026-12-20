@@ -844,7 +844,7 @@ textarea.nu-input {
 .nu-nav[data-sticky] {
   position: sticky;
   top: 0;
-  z-index: calc(var(--nu-z-sticky) + 1);
+  z-index: var(--nu-z-sticky-top);
 }
 :root:has(.nu-nav[data-sticky]) {
   --nu-sticky-top: var(--nu-bar-height);
@@ -867,7 +867,7 @@ textarea.nu-input {
 /* Abierta va encima de todo lo fijo, también de otra barra que venga después en la página. */
 .nu-side:has(> [data-open]),
 .nu-nav:has([data-open]) {
-  z-index: calc(var(--nu-z-sticky) + 1);
+  z-index: var(--nu-z-sticky-top);
 }
 /* Dentro del contenido de otra (un ejemplo, una vista previa) no queda fija: fijas van solo las barras de la página.
    Abierta queda sobre lo que sigue, pero debajo de esas barras. */
@@ -877,7 +877,7 @@ textarea.nu-input {
   z-index: auto;
 }
 .nu-sidebar-layout > :not(.nu-side) .nu-side:has(> [data-open]) {
-  z-index: 1;
+  z-index: var(--nu-z-raised);
 }
 /* Abierta flota sobre el contenido: si lo empujara, el salto a cada ancla quedaría corrido al cerrarse. */
 .nu-side > [id] {
