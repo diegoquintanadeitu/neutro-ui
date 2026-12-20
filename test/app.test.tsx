@@ -5,6 +5,7 @@ import type { FormEvent } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Avatar, Breadcrumbs, Button, Combobox, Drawer, Menu, Pagination, Progress, Slider, Stepper, Switch, Tabs, ToastProvider, Tooltip, useToast } from "../src";
 import type { ToastOptions } from "../src";
+import { pageSlots } from "../src/patterns/Pagination";
 
 afterEach(() => {
   cleanup();
@@ -178,10 +179,23 @@ it("Tooltip describe al control y se cierra con Escape sin cerrar lo que lo cont
   expect(outer.mock.calls.some(([e]) => e.key === "Escape")).toBe(false);
 });
 
+it("Pagination ocupa siempre los mismos lugares, esté donde esté", () => {
+  for (const slots of [7, 5]) {
+    const sizes = Array.from({ length: 12 }, (_, i) => pageSlots(i + 1, 12, slots).length);
+    expect(new Set(sizes)).toEqual(new Set([slots]));
+  }
+  expect(pageSlots(1, 12, 7)).toEqual([1, 2, 3, 4, 5, null, 12]);
+  expect(pageSlots(7, 12, 7)).toEqual([1, null, 6, 7, 8, null, 12]);
+  expect(pageSlots(12, 12, 7)).toEqual([1, null, 8, 9, 10, 11, 12]);
+  expect(pageSlots(7, 12, 5)).toEqual([1, null, 7, null, 12]);
+  expect(pageSlots(2, 4, 7)).toEqual([1, 2, 3, 4]);
+});
+
 it("Pagination marca la actual, resume las lejanas y frena en los extremos", async () => {
   const onChange = vi.fn();
   render(<Pagination page={5} pages={12} onChange={onChange} />);
   expect(within(screen.getByRole("navigation")).getAllByRole("button").map((b) => b.textContent)).toEqual(["", "1", "4", "5", "6", "12", ""]);
+  expect(screen.getByRole("navigation").querySelectorAll("li")).toHaveLength(9);
   expect(screen.getByRole("button", { name: "Página 5" }).getAttribute("aria-current")).toBe("page");
   await userEvent.click(screen.getByRole("button", { name: "Página siguiente" }));
   expect(onChange).toHaveBeenCalledWith(6);

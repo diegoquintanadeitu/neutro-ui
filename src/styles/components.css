@@ -1385,9 +1385,13 @@ textarea.nu-input {
   margin-inline: var(--nu-space-1) var(--nu-space-2);
   color: var(--nu-muted);
 }
-.nu-pagination [data-gap-before]::before {
-  content: "…" / "";
-  margin-inline: var(--nu-space-2);
+/* Un lugar del ancho de un botón: con él, la paginación mide siempre lo mismo. */
+.nu-pagination-gap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--nu-target);
+  min-height: var(--nu-target);
 }
 .nu-stepper {
   gap: var(--nu-space-3) var(--nu-space-5);
