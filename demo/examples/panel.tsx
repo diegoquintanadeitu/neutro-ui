@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { Avatar, BackBar, Badge, Button, Card, CardHeader, ConfirmDialog, CopyField, Dialog, EmptyState, Grid, Menu, NavBar, PageHeader, Progress, SchemeToggle, Select, SidebarLayout, SideNav, SkipLink, Stack, Stat, Switch, Table, TextField, Timeline, TimelineItem, ToastProvider, ToggleGroup, useToast } from "../../src";
+import { Avatar, BackBar, Badge, Button, Card, CardHeader, ConfirmDialog, CopyField, Dialog, EmptyState, Grid, Menu, NavBar, NoWrap, PageHeader, Progress, SchemeToggle, Select, SidebarLayout, SideNav, SkipLink, Stack, Stat, Switch, Table, TextField, Timeline, TimelineItem, ToastProvider, ToggleGroup, useToast } from "../../src";
 import { CopyIcon, GlobeIcon, HomeIcon, LogOutIcon, MailIcon, MoreIcon, PlusIcon, SettingsIcon, TrashIcon, UserIcon, UsersIcon } from "../../src/icons";
 import { mount } from "./mount";
 
@@ -221,7 +221,9 @@ function People() {
               </Stack>
             </td>
             <td>{p.role}</td>
-            <td>{p.last}</td>
+            <td>
+              <NoWrap>{p.last}</NoWrap>
+            </td>
             <td>
               <Button variant="ghost" iconOnly aria-label={`Reenviar invitación a ${p.name}`} onClick={() => toast({ tone: "ok", message: `Invitación enviada a ${p.name}` })}>
                 <MailIcon />

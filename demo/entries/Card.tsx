@@ -1,4 +1,4 @@
-import { Badge, Button, Card, CardHeader, Grid, LinkButton, Stack } from "../../src";
+import { Badge, Button, Card, CardHeader, Grid, LinkButton, NoWrap, Stack } from "../../src";
 import type { Entry } from "../entries";
 
 function Example1() {
@@ -15,7 +15,7 @@ function Example1() {
             </>
           }
         />
-        <p>3 productos · $ 48.200. Llega el jueves 14, entre las 9 y las 18 h.</p>
+        <p>3 productos · <NoWrap>$ 48.200</NoWrap>. Llega el jueves 14, entre las 9 y las 18 h.</p>
         <Stack direction="row" gap={2}>
           <Button size="sm">Seguir envío</Button>
         </Stack>
@@ -31,7 +31,7 @@ function Example1() {
             </>
           }
         />
-        <p>1 producto · $ 12.900. Lo recibió Ana en la dirección de casa.</p>
+        <p>1 producto · <NoWrap>$ 12.900</NoWrap>. Lo recibió Ana en la dirección de casa.</p>
         <Stack direction="row" gap={2}>
           <Button size="sm">Volver a comprar</Button>
         </Stack>

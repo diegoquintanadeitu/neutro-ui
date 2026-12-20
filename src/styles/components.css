@@ -36,6 +36,9 @@
   outline-offset: var(--nu-focus-offset);
 }
 
+.nu-nowrap {
+  white-space: nowrap;
+}
 .nu-sr {
   position: absolute;
   width: 1px;

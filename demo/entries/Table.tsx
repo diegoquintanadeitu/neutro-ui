@@ -1,4 +1,4 @@
-import { Badge, Button, Table } from "../../src";
+import { Badge, Button, NoWrap, Table } from "../../src";
 import type { Entry } from "../entries";
 
 const INVOICES = [
@@ -12,9 +12,15 @@ function Example1() {
     <Table label="Facturas" head={["Número", "Fecha", "Total", "Estado", "Acciones"]} rowActions>
       {INVOICES.map((i) => (
         <tr key={i.id}>
-          <td>{i.id}</td>
-          <td>{i.date}</td>
-          <td>{i.total}</td>
+          <td>
+            <NoWrap>{i.id}</NoWrap>
+          </td>
+          <td>
+            <NoWrap>{i.date}</NoWrap>
+          </td>
+          <td>
+            <NoWrap>{i.total}</NoWrap>
+          </td>
           <td>
             <Badge tone={i.tone}>{i.status}</Badge>
           </td>
@@ -31,9 +37,14 @@ function Example1() {
 
 export default {
   name: "Table",
-  description: "Datos en filas y columnas. Si no entra se desplaza sola, sin mover la página. Con rowActions la última columna queda para los botones.",
+  description: "Datos en filas y columnas. Si no entra se desplaza sola, sin mover la página. Con rowActions la última columna queda para los botones. Precios, fechas y números van en NoWrap para que no se partan.",
   code: `<Table label="Facturas" head={["Número", "Fecha", "Total", "Estado"]}>
-  <tr><td>A-0231</td><td>1 mar 2026</td><td>$ 24.000</td><td>Pagada</td></tr>
+  <tr>
+    <td><NoWrap>A-0231</NoWrap></td>
+    <td><NoWrap>1 mar 2026</NoWrap></td>
+    <td><NoWrap>$ 24.000</NoWrap></td>
+    <td>Pagada</td>
+  </tr>
 </Table>`,
   examples: [
     { title: "Facturas", Example: Example1 },

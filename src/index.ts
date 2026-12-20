@@ -43,6 +43,7 @@ export { Timeline, TimelineItem } from "./components/Timeline.js";
 export { Tooltip } from "./components/Tooltip.js";
 export type { TooltipProps } from "./components/Tooltip.js";
 export type { HeadingLevel, Tone } from "./components/types.js";
+export { NoWrap } from "./components/NoWrap.js";
 export { VisuallyHidden } from "./components/VisuallyHidden.js";
 
 // ── Compuestos: armados con piezas de la base ──
