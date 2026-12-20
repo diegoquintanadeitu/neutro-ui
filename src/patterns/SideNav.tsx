@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
 import { Button } from "../components/Button.js";
 import { Tooltip } from "../components/Tooltip.js";
+import { useOutsidePress } from "../components/floating.js";
 import { ChevronDownIcon, CloseIcon, PanelLeftIcon } from "../icons.js";
 import type { NavItem } from "./NavBar.js";
 
@@ -52,7 +53,7 @@ function useCurrentSection(hrefs: string) {
 
 /**
  * Navegación lateral. Con enlaces a secciones de la misma página marca sola la que se está leyendo; con enlaces
- * a otras páginas se marca con `current`. En pantallas chicas es una lista desplegable.
+ * a otras páginas se marca con `current`. En pantallas chicas es una lista desplegable, que se cierra al tocar afuera.
  */
 export function SideNav({ label, groups, menuText = label, collapsible, defaultCollapsed = false, onCollapsedChange, collapseText = "Plegar menú", expandText = "Desplegar menú" }: SideNavProps) {
   const [folded, setFolded] = useState(defaultCollapsed);
@@ -68,6 +69,7 @@ export function SideNav({ label, groups, menuText = label, collapsible, defaultC
   const fixed = items.some((i) => i.current);
   const section = useCurrentSection(fixed ? "" : items.map((i) => i.href).filter((h) => h.startsWith("#")).join(" "));
   const nav = useRef<HTMLElement>(null);
+  useOutsidePress(open, () => setOpen(false), nav);
   // Si la lista es más alta que la pantalla, acompaña a la opción marcada. Mueve solo la lista, no la página.
   useEffect(() => {
     const box = nav.current;

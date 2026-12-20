@@ -864,6 +864,11 @@ textarea.nu-input {
   border-bottom: var(--nu-border-width) solid var(--nu-border);
   background: var(--nu-bg);
 }
+/* Abierta va encima de todo lo fijo, también de otra barra que venga después en la página. */
+.nu-side:has(> [data-open]),
+.nu-nav:has([data-open]) {
+  z-index: calc(var(--nu-z-sticky) + 1);
+}
 /* Abierta flota sobre el contenido: si lo empujara, el salto a cada ancla quedaría corrido al cerrarse. */
 .nu-side > [id] {
   position: absolute;
@@ -873,6 +878,7 @@ textarea.nu-input {
   padding: var(--nu-space-2) var(--nu-space-4);
   border-bottom: var(--nu-border-width) solid var(--nu-border);
   background: var(--nu-bg);
+  box-shadow: var(--nu-shadow-float);
 }
 .nu-side > [id]:not([data-open]) {
   display: none;
@@ -977,6 +983,7 @@ textarea.nu-input {
     overflow: visible;
     padding: 0;
     border: 0;
+    box-shadow: none;
   }
   /* Pegada al borde: ocupa todo el alto y el botón de plegar queda al pie. */
   .nu-sidebar-layout[data-width="full"] > .nu-side {

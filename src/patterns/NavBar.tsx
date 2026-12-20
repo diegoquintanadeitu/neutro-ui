@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Button } from "../components/Button.js";
+import { useOutsidePress } from "../components/floating.js";
 import { CloseIcon, MenuIcon } from "../icons.js";
 
 export type NavItem = { href: string; label: ReactNode; current?: boolean; icon?: ReactNode };
@@ -21,12 +22,14 @@ export type NavBarProps = {
 
 /**
  * Barra de navegación. En pantallas chicas las opciones van en un menú que se cierra al elegir una o con
- * Escape, y devuelve el foco al botón.
+ * Escape, y devuelve el foco al botón. Tocar afuera también lo cierra.
  */
 export function NavBar({ brand, brandHref = "/", items = [], label = "Principal", menuText = "Menú", actions, sticky, width }: NavBarProps) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const listId = useId();
+  const nav = useRef<HTMLElement>(null);
+  useOutsidePress(open, () => setOpen(false), nav);
   return (
     <header className="nu-nav" data-sticky={sticky ? "" : undefined} data-width={width === "full" ? width : undefined}>
       <a className="nu-nav-brand" href={brandHref}>
@@ -36,6 +39,7 @@ export function NavBar({ brand, brandHref = "/", items = [], label = "Principal"
         // Escucha Escape de los enlaces de adentro; el nav en sí no es un control.
         // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
         <nav
+          ref={nav}
           aria-label={label}
           onKeyDown={(e) => {
             if (e.key !== "Escape" || !open) return;

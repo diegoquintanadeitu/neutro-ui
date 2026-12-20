@@ -54,6 +54,18 @@ describe("SideNav", () => {
   });
 });
 
+it.each([
+  ["SideNav", () => <SideNav label="Mi cuenta" groups={[{ items: [{ href: "/a", label: "A" }] }]} />, "Mi cuenta"],
+  ["NavBar", () => <NavBar brand="Tienda" items={[{ href: "/a", label: "A" }]} />, "Menú"],
+])("%s: tocar afuera cierra el desplegable", async (_, Nav, button) => {
+  render(<><Nav /><p>Afuera</p></>);
+  const toggle = screen.getByRole("button", { name: button });
+  await userEvent.click(toggle);
+  expect(toggle.getAttribute("aria-expanded")).toBe("true");
+  await userEvent.click(screen.getByText("Afuera"));
+  expect(toggle.getAttribute("aria-expanded")).toBe("false");
+});
+
 describe("SideNav plegable", () => {
   it("al plegarse conserva el foco y el nombre de cada opción, y avisa la elección", async () => {
     const onCollapsedChange = vi.fn();
