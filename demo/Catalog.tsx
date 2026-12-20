@@ -1,6 +1,9 @@
 import { useEffect } from "react";
 import type { MouseEvent } from "react";
-import { CodeBlock, Footer, Heading, NavBar, SchemeToggle, Section, SidebarLayout, SideNav, SkipLink, Stack } from "../src";
+import { CodeBlock, Footer, Heading, LinkButton, NavBar, SchemeToggle, Section, SidebarLayout, SideNav, SkipLink, Stack } from "../src";
+import { GitHubIcon } from "../src/icons";
+
+const REPO = "https://github.com/diegoquintanadeitu/neutro-ui";
 import { entryId, GROUPS } from "./entries";
 import { INTRO, Intro } from "./Intro";
 
@@ -69,8 +72,21 @@ export function Catalog() {
               { href: "/ejemplo-panel.html", label: "Un panel" },
             ],
           },
+          {
+            title: "Proyecto",
+            links: [
+              { href: REPO, label: "Código fuente", external: true },
+              { href: `${REPO}/issues`, label: "Avisar un problema", external: true },
+              { href: "https://www.npmjs.com/package/neutro-ui", label: "Paquete en npm", external: true },
+            ],
+          },
           { title: "Referencias", links: [{ href: "https://www.w3.org/TR/WCAG22/", label: "WCAG 2.2", external: true }] },
         ]}
+        actions={
+          <LinkButton href={REPO} external icon={<GitHubIcon />}>
+            Código en GitHub
+          </LinkButton>
+        }
         legal="Licencia MIT"
       />
     </>
