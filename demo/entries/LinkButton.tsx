@@ -5,11 +5,11 @@ import type { Entry } from "../entries";
 function Example1() {
   return (
     <ButtonGroup>
-      <LinkButton href="#linkbutton" variant="primary">
+      <LinkButton href="/planes" variant="primary">
         Crear cuenta
       </LinkButton>
-      <LinkButton href="#linkbutton">Ver planes</LinkButton>
-      <LinkButton href="#linkbutton" variant="ghost">
+      <LinkButton href="/planes">Ver planes</LinkButton>
+      <LinkButton href="/planes" variant="ghost">
         Ya tengo cuenta
       </LinkButton>
     </ButtonGroup>
@@ -19,7 +19,7 @@ function Example1() {
 function Example2() {
   return (
     <ButtonGroup>
-      <LinkButton href="#linkbutton" iconEnd={<ArrowRightIcon />}>
+      <LinkButton href="/planes" iconEnd={<ArrowRightIcon />}>
         Ver todos los productos
       </LinkButton>
       <LinkButton href="https://wa.me/" external icon={<WhatsAppIcon />}>

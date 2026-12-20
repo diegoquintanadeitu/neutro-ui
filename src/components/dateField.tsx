@@ -94,6 +94,8 @@ export function CalendarPopup({ anchor, label, disabled, onPick, ...calendar }: 
           ref={popup}
           id={id}
           role="dialog"
+          // Safari no enfoca un botón al hacerle clic: el foco cae en el contenedor. Si no fuera este, se cerraría.
+          tabIndex={-1}
           aria-label={label}
           popover="manual"
           className="nu-popup nu-calendar-popup"

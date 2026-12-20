@@ -5,10 +5,10 @@ import type { Entry } from "../entries";
 function Example1() {
   return (
     <ButtonGroup>
-      <LinkButton href="#buttongroup" variant="primary" iconEnd={<ArrowRightIcon />}>
+      <LinkButton href="/contacto" variant="primary" iconEnd={<ArrowRightIcon />}>
         Pedir presupuesto
       </LinkButton>
-      <LinkButton href="#buttongroup">Ver trabajos</LinkButton>
+      <LinkButton href="/trabajos">Ver trabajos</LinkButton>
     </ButtonGroup>
   );
 }

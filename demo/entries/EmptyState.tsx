@@ -3,7 +3,7 @@ import type { Entry } from "../entries";
 
 function Example1() {
   return (
-    <EmptyState action={<LinkButton href="#emptystate">Ver productos</LinkButton>}>Tu carrito está vacío.</EmptyState>
+    <EmptyState action={<LinkButton href="/productos">Ver productos</LinkButton>}>Tu carrito está vacío.</EmptyState>
   );
 }
 

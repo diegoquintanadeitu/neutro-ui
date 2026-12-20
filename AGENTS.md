@@ -15,7 +15,8 @@ negocio y su tema (variables CSS). Si un producto necesita CSS para armar una pa
 5. **WCAG 2.2 AA** y los patrones de WAI-ARIA APG. Zona táctil de 44 px, foco visible, todo usable con teclado y el
    significado nunca solo en el color.
 6. **Movimiento** corto y con función, siempre dentro de `prefers-reduced-motion: no-preference`. El estado final no
-   depende de la animación.
+   depende de la animación. Todo lo que se toca responde al pulsarlo: si sumás un control nuevo, agregalo a la lista
+   "Al pulsar" de `components.css`. Lo deshabilitado no responde y muestra el cursor de bloqueado.
 7. **Textos en español** rioplatense por defecto y siempre reemplazables con props.
 8. **Sin lógica de negocio:** nada de pedidos a servidores, rutas ni datos de un producto.
 9. **Base y compuestos.** `src/components/` tiene las piezas; `src/patterns/`, lo que se arma con ellas (Footer,
@@ -27,7 +28,7 @@ negocio y su tema (variables CSS). Si un producto necesita CSS para armar una pa
 
 - Está en `src/components/` o `src/patterns/`, exportado en `src/index.ts` (o en `src/icons.tsx` si es un ícono).
 - Tiene su ficha en `demo/entries/` (un test lo exige), con los ejemplos en grupos (variantes, tamaños, estados, casos
-  de uso) y textos de productos reales. Los compuestos dicen con qué están hechos en `builtWith` y, si aplica, aparece en una página de ejemplo.
+  de uso) y textos de productos reales. Los enlaces de un ejemplo llevan una dirección creíble (`/pedidos`) y el catálogo no los sigue. Los compuestos dicen con qué están hechos en `builtWith` y, si aplica, aparece en una página de ejemplo.
 - Tiene tests de lo que hace: nombre accesible, teclado, foco y estados. No de clases ni de estilos.
 - Si muestra algo al usarlo (menú, ventana, error), ese estado está en `states` de `ux-sim.config.json`.
 - `npm run check` pasa y se lo miró en claro, oscuro y celular.

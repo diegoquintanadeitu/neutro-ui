@@ -5,8 +5,8 @@ function Example1() {
   return (
     <Breadcrumbs
       items={[
-        { label: "Inicio", href: "#breadcrumbs" },
-        { label: "Ropa", href: "#grid" },
+        { label: "Inicio", href: "/inicio" },
+        { label: "Ropa", href: "/ropa" },
         { label: "Camperas" },
       ]}
     />

@@ -49,7 +49,8 @@ export function Calendar({ value, range, onSelect, min, max, isDisabled, locale 
   const month = Number(cursor.slice(5, 7));
   const offset = weekOffset(first, weekStart);
   const days = Number(addDays(addMonths(first, 1), -1).slice(8));
-  const weeks = Array.from({ length: Math.ceil((offset + days) / 7) }, (_, w) =>
+  // Siempre seis semanas: si cambiara de alto, al pasar de mes la flecha se correría de abajo del dedo.
+  const weeks = Array.from({ length: 6 }, (_, w) =>
     Array.from({ length: 7 }, (_day, d) => {
       const n = w * 7 + d - offset;
       return n >= 0 && n < days ? addDays(first, n) : null;
@@ -116,7 +117,7 @@ export function Calendar({ value, range, onSelect, min, max, isDisabled, locale 
         </thead>
         <tbody>
           {weeks.map((week, w) => (
-            <tr key={w}>
+            <tr key={w} aria-hidden={week.some(Boolean) ? undefined : true}>
               {week.map((date, d) =>
                 date ? (
                   <td key={d} aria-selected={range ? date === range.start || date === range.end || Boolean(low && high && date > low && date < high) : date === value} data-between={low && high && date > low && date < high ? "" : undefined}>

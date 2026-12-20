@@ -49,7 +49,7 @@ function Example2() {
           <strong>Gratis</strong>
         </p>
         <p>1 proyecto y hasta 3 personas.</p>
-        <LinkButton href="#card">Empezar con Inicial</LinkButton>
+        <LinkButton href="/planes">Empezar con Inicial</LinkButton>
       </Card>
       <Card aria-labelledby="plan-2">
         <CardHeader id="plan-2" level={4} title="Equipo" meta={<Badge tone="accent">Más elegido</Badge>} />
@@ -57,7 +57,7 @@ function Example2() {
           <strong>USD 12 por mes</strong>
         </p>
         <p>Proyectos sin límite y hasta 20 personas.</p>
-        <LinkButton href="#card" variant="primary">
+        <LinkButton href="/planes" variant="primary">
           Probar Equipo
         </LinkButton>
       </Card>

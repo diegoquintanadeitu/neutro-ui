@@ -21,15 +21,15 @@ function Example1() {
         {
           title: "Comprar",
           links: [
-            { href: "#grid", label: "Productos" },
-            { href: "#accordion", label: "Envíos y cambios" },
+            { href: "/productos", label: "Productos" },
+            { href: "/envios", label: "Envíos y cambios" },
           ],
         },
         {
           title: "Empresa",
           links: [
-            { href: "#footer", label: "Quiénes somos" },
-            { href: "#textarea", label: "Contacto" },
+            { href: "/nosotros", label: "Quiénes somos" },
+            { href: "/contacto", label: "Contacto" },
           ],
         },
       ]}

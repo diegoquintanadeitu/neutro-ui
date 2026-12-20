@@ -12,15 +12,15 @@ function Example1() {
             {
               title: "Compras",
               items: [
-                { href: "#sidenav", label: "Pedidos", current: true },
-                { href: "#card", label: "Devoluciones" },
+                { href: "/pedidos", label: "Pedidos", current: true },
+                { href: "/devoluciones", label: "Devoluciones" },
               ],
             },
             {
               title: "Cuenta",
               items: [
-                { href: "#textfield", label: "Datos personales" },
-                { href: "#radiogroup", label: "Medios de pago" },
+                { href: "/datos", label: "Datos personales" },
+                { href: "/pagos", label: "Medios de pago" },
               ],
             },
           ]}
@@ -40,9 +40,9 @@ function Example2() {
       groups={[
         {
           items: [
-            { href: "#stat", label: "Inicio", icon: <HomeIcon />, current: true },
-            { href: "#avatar", label: "Personas", icon: <UsersIcon /> },
-            { href: "#switch", label: "Ajustes", icon: <SettingsIcon /> },
+            { href: "/inicio", label: "Inicio", icon: <HomeIcon />, current: true },
+            { href: "/personas", label: "Personas", icon: <UsersIcon /> },
+            { href: "/ajustes", label: "Ajustes", icon: <SettingsIcon /> },
           ],
         },
       ]}

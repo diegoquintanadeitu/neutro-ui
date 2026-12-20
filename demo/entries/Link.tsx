@@ -4,7 +4,7 @@ import type { Entry } from "../entries";
 function Example1() {
   return (
     <p>
-      ¿No encontrás tu pedido? Buscá la respuesta en el <Link href="#link">centro de ayuda</Link>.
+      ¿No encontrás tu pedido? Buscá la respuesta en el <Link href="/ayuda">centro de ayuda</Link>.
     </p>
   );
 }

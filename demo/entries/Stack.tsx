@@ -6,7 +6,7 @@ function Example1() {
     <Stack gap={2} align="start">
       <strong>Ana Pérez</strong>
       <span>Av. Siempreviva 742, Córdoba</span>
-      <LinkButton href="#stack">Cambiar dirección</LinkButton>
+      <LinkButton href="/direccion">Cambiar dirección</LinkButton>
     </Stack>
   );
 }

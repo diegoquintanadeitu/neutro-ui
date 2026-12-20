@@ -5,12 +5,12 @@ function Example1() {
   return (
     <NavBar
       brand="Tienda Ejemplo"
-      brandHref="#navbar"
+      brandHref="/productos"
       label="Tienda"
       items={[
-        { href: "#navbar", label: "Productos", current: true },
-        { href: "#card", label: "Mis pedidos" },
-        { href: "#accordion", label: "Ayuda" },
+        { href: "/productos", label: "Productos", current: true },
+        { href: "/pedidos", label: "Mis pedidos" },
+        { href: "/ayuda", label: "Ayuda" },
       ]}
       actions={<Button>Ingresar</Button>}
     />

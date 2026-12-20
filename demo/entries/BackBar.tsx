@@ -3,7 +3,7 @@ import type { Entry } from "../entries";
 
 function Example1() {
   return (
-    <BackBar href="#backbar" label="Volver a la tienda" message="Estás terminando tu compra">
+    <BackBar href="/volver" label="Volver a la tienda" message="Estás terminando tu compra">
       Volver a la tienda
     </BackBar>
   );
@@ -11,7 +11,7 @@ function Example1() {
 
 function Example2() {
   return (
-    <BackBar href="#backbar" label="Volver al editor">
+    <BackBar href="/volver" label="Volver al editor">
       Volver al editor
     </BackBar>
   );

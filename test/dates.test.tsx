@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { act, cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Calendar, DatePicker, DateRangePicker, DateTimePicker } from "../src";
@@ -38,6 +38,16 @@ describe("Calendar", () => {
     await userEvent.keyboard("{PageUp}");
     expect(focused()).toBe("2026-02-10");
     expect((screen.getByRole("button", { name: "Mes anterior" }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("ocupa lo mismo en todos los meses, sin anunciar las semanas vacías", () => {
+    // Febrero de 2027 entra en cuatro semanas; agosto de 2026 necesita seis.
+    for (const [value, weeks] of [["2027-02-10", 4], ["2026-08-10", 6]] as const) {
+      const { container } = render(<Calendar value={value} onSelect={() => {}} />);
+      expect(container.querySelectorAll("tbody tr")).toHaveLength(6);
+      expect(screen.getAllByRole("row")).toHaveLength(weeks + 1);
+      cleanup();
+    }
   });
 
   it("un día no disponible se puede leer pero no elegir", async () => {
@@ -89,6 +99,15 @@ describe("DatePicker", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.activeElement).toBe(button);
   });
+});
+
+it("el calendario sigue abierto si el clic en una flecha no la enfoca, como en Safari", async () => {
+  render(<main tabIndex={-1}><DatePicker label="Entrega" defaultValue="2026-03-12" /></main>);
+  await userEvent.click(screen.getByRole("button"));
+  const dialog = screen.getByRole("dialog");
+  // Lo que hace Safari: el foco va al contenedor enfocable más cercano.
+  act(() => within(dialog).getByRole("button", { name: "Mes siguiente" }).parentElement!.closest<HTMLElement>("[tabindex]")!.focus());
+  expect(screen.queryByRole("dialog")).toBeTruthy();
 });
 
 it("DateTimePicker avisa recién cuando están la fecha y la hora", async () => {

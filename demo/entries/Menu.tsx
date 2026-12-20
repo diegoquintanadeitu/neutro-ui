@@ -9,8 +9,8 @@ function Example1() {
         label="Mi cuenta"
         icon={<UserIcon />}
         items={[
-          { label: "Pedidos", icon: <BookIcon />, href: "#menu" },
-          { label: "Datos personales", icon: <UserIcon />, href: "#textfield" },
+          { label: "Pedidos", icon: <BookIcon />, href: "/pedidos" },
+          { label: "Datos personales", icon: <UserIcon />, href: "/datos" },
           { label: "Salir", icon: <LogOutIcon />, onSelect: () => {} },
         ]}
       />
@@ -19,7 +19,7 @@ function Example1() {
         icon={<MoreIcon />}
         iconOnly
         items={[
-          { label: "Ver detalle", icon: <BookIcon />, href: "#card" },
+          { label: "Ver detalle", icon: <BookIcon />, href: "/pedidos/1042" },
           { label: "Descargar factura", icon: <DownloadIcon />, onSelect: () => {} },
           { label: "Devolver", icon: <ChevronLeftIcon />, disabled: true, onSelect: () => {} },
           { label: "Cancelar pedido", icon: <CloseIcon />, danger: true, onSelect: () => {} },

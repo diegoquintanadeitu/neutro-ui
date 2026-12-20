@@ -1,10 +1,9 @@
-import { Link } from "../../src";
 import type { Entry } from "../entries";
 
 function Example1() {
   return (
     <p>
-      Lleva el h1, que es único por página, por eso se ve en los ejemplos: el <Link href="/ejemplo-panel.html">panel</Link> y la <Link href="/ejemplo-web.html">web</Link>.
+      Lleva el h1, que es único por página, por eso acá no se muestra. Está en las páginas de ejemplo, en el menú de arriba.
     </p>
   );
 }

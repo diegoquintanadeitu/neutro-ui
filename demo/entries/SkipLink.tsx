@@ -6,7 +6,7 @@ function Example1() {
   const box = useRef<HTMLDivElement>(null);
   return (
     <div ref={box} style={{ position: "relative" }}>
-      <SkipLink href="#skiplink" />
+      <SkipLink href="#contenido" />
       <Stack direction="row" justify="end">
         <Button onClick={() => box.current?.querySelector("a")?.focus()}>Mostrarlo</Button>
       </Stack>

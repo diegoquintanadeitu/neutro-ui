@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { readdirSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import * as library from "../src";
@@ -38,5 +38,18 @@ describe("catálogo", () => {
     const links = within(index).getAllByRole("link");
     expect(links.length).toBeGreaterThanOrEqual(ENTRIES.length);
     for (const link of links) expect(document.querySelector(link.getAttribute("href")!)).toBeTruthy();
+  });
+
+  it("los enlaces de los ejemplos no mueven la página; los del índice sí", () => {
+    render(
+      <library.ToastProvider>
+        <Catalog />
+      </library.ToastProvider>,
+    );
+    const examples = ENTRIES.flatMap((e) => [...document.getElementById(e.name.toLowerCase())!.querySelectorAll("a")]);
+    expect(examples.length).toBeGreaterThan(20);
+    // fireEvent devuelve false si alguien frenó la navegación.
+    expect(examples.filter((a) => fireEvent.click(a)).map((a) => a.textContent)).toEqual([]);
+    expect(fireEvent.click(within(screen.getByRole("navigation", { name: "Índice" })).getByRole("link", { name: "Card" }))).toBe(true);
   });
 });

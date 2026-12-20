@@ -36,6 +36,8 @@
   --nu-danger: light-dark(#b3261e, #ffa8a1);
   --nu-on-danger: light-dark(#ffffff, #3b1b19);
   --nu-backdrop: rgb(0 0 0 / 0.5);
+  /* Sombra al pulsar: del color del texto, así se nota sobre cualquier fondo. */
+  --nu-press: color-mix(in srgb, currentColor 20%, transparent);
 
   /* Tipografía */
   --nu-font-body: system-ui, sans-serif;

@@ -1,7 +1,13 @@
 import { useEffect } from "react";
+import type { MouseEvent } from "react";
 import { CodeBlock, Footer, Heading, NavBar, SchemeToggle, Section, SidebarLayout, SideNav, SkipLink, Stack } from "../src";
 import { entryId, GROUPS } from "./entries";
 import { INTRO, Intro } from "./Intro";
+
+/** Los enlaces de los ejemplos se ven y se tocan como los de verdad, pero no te sacan de donde estás leyendo. */
+const stayHere = (e: MouseEvent<HTMLElement>) => {
+  if ((e.target as Element).closest("a")) e.preventDefault();
+};
 
 /** El catálogo está hecho con la propia librería, sin CSS aparte. */
 export function Catalog() {
@@ -39,7 +45,7 @@ export function Catalog() {
                   </p>
                 )}
                 {examples.map(({ title, Example }) => (
-                  <Stack key={title} gap={3}>
+                  <Stack key={title} gap={3} onClick={stayHere}>
                     <Heading level={3} size="sm">
                       {title}
                     </Heading>
