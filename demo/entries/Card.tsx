@@ -68,7 +68,7 @@ function Example2() {
 export default {
   name: "Card",
   also: ["CardHeader"],
-  description: "Agrupa contenido relacionado. CardHeader suma los datos secundarios y el título, con el nivel que corresponda.",
+  description: "Agrupa contenido relacionado. CardHeader suma los datos secundarios y el título, con el nivel que corresponda. En una grilla, los títulos y los botones del pie de tarjetas vecinas quedan alineados.",
   code: `<Card aria-labelledby="pedido">
   <CardHeader id="pedido" title="Pedido 1042" meta={<Badge tone="warn">En camino</Badge>} />
   <p>Llega el jueves 14.</p>

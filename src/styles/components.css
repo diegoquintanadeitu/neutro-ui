@@ -315,6 +315,10 @@
 .nu-card > :where(p, ul, ol) {
   margin: 0;
 }
+/* Las acciones van al pie: en una grilla las tarjetas miden lo mismo y sus botones quedan alineados. */
+.nu-card > :is(.nu-btn, .nu-btn-group, .nu-stack:has(> .nu-btn)):last-child:not(:first-child) {
+  margin-top: auto;
+}
 .nu-card-header {
   display: grid;
   gap: var(--nu-space-2);
@@ -328,6 +332,15 @@
   color: var(--nu-muted);
   font-family: var(--nu-font-data);
   font-size: var(--nu-text-sm);
+}
+/* Del alto de un Badge, haya o no; y si una tarjeta de la grilla tiene datos arriba, las otras les guardan el lugar.
+   Así los títulos de tarjetas vecinas quedan a la misma altura. */
+.nu-card-meta,
+.nu-grid:has(.nu-card-meta) > .nu-card > .nu-card-header:first-child:not(:has(> .nu-card-meta))::before {
+  min-height: calc(var(--nu-text-sm) * var(--nu-line-height) + var(--nu-space-1) * 2 + 2px);
+}
+.nu-grid:has(.nu-card-meta) > .nu-card > .nu-card-header:first-child:not(:has(> .nu-card-meta))::before {
+  content: "";
 }
 
 /* ── Badge ── */
