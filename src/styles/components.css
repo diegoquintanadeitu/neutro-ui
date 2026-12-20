@@ -271,6 +271,24 @@
   border-radius: 50%;
 }
 
+/* ── ButtonGroup ── */
+.nu-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nu-space-3);
+}
+@media (max-width: 47.99rem) {
+  .nu-btn-group {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .nu-btn-group > [data-icon-only] {
+    align-self: flex-start;
+  }
+}
+
 /* ── Link ── */
 .nu-link {
   color: var(--nu-link);
@@ -655,11 +673,6 @@ textarea.nu-input {
 .nu-page-header > :first-child {
   min-width: 0;
   overflow-wrap: anywhere;
-}
-.nu-page-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--nu-space-2);
 }
 .nu-eyebrow {
   margin: 0 0 var(--nu-space-2);

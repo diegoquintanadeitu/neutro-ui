@@ -34,7 +34,7 @@ import "neutro-ui/styles.css";
 
 ## Qué trae
 
-- **Acciones:** `Button` · `LinkButton` · `Link` · `Menu` · `ToggleGroup`
+- **Acciones:** `Button` · `ButtonGroup` · `LinkButton` · `Link` · `Menu` · `ToggleGroup`
 - **Formularios:** `TextField` · `TextArea` · `Select` · `Combobox` · `Checkbox` · `RadioGroup` · `Switch` · `Slider` ·
   `FileField` · `CopyField`
 - **Fechas:** `DatePicker` · `DateTimePicker` · `DateRangePicker` · `Calendar`

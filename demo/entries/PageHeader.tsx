@@ -11,7 +11,7 @@ function Example1() {
 
 export default {
   name: "PageHeader",
-  builtWith: ["Heading"],
+  builtWith: ["Heading", "ButtonGroup"],
   description: "Encabezado de una pantalla: título, bajada y acciones principales. Contiene el único h1.",
   code: `<PageHeader
   title="Pedidos"

@@ -1,16 +1,16 @@
 import { useState } from "react";
-import { Button, Stack } from "../../src";
+import { Button, ButtonGroup, Stack } from "../../src";
 import { ArrowRightIcon, CloseIcon, DownloadIcon } from "../../src/icons";
 import type { Entry } from "../entries";
 
 function Example1() {
   return (
-    <Stack direction="row" gap={3}>
+    <ButtonGroup>
       <Button variant="primary">Guardar cambios</Button>
       <Button>Cancelar</Button>
       <Button variant="ghost">Omitir por ahora</Button>
       <Button variant="danger">Eliminar cuenta</Button>
-    </Stack>
+    </ButtonGroup>
   );
 }
 

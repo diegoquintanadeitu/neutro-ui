@@ -7,6 +7,7 @@ export { Alert } from "./components/Alert.js";
 export { Badge } from "./components/Badge.js";
 export { Button, LinkButton } from "./components/Button.js";
 export type { ButtonProps, LinkButtonProps } from "./components/Button.js";
+export { ButtonGroup } from "./components/ButtonGroup.js";
 export { Card, CardHeader } from "./components/Card.js";
 export type { CardProps } from "./components/Card.js";
 export { Calendar } from "./components/Calendar.js";

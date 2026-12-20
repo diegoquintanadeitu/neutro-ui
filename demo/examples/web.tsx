@@ -1,4 +1,4 @@
-import { Accordion, Badge, Card, CardHeader, Container, Footer, Grid, LinkButton, NavBar, PageHeader, SchemeToggle, Section, SkipLink, Stack, TagList, Timeline, TimelineItem } from "../../src";
+import { Accordion, Badge, ButtonGroup, Card, CardHeader, Container, Footer, Grid, LinkButton, NavBar, PageHeader, SchemeToggle, Section, SkipLink, Stack, TagList, Timeline, TimelineItem } from "../../src";
 import { ArrowRightIcon, BookIcon, CheckIcon, GitHubIcon, LinkedInIcon, MailIcon, SchoolIcon } from "../../src/icons";
 import { mount } from "./mount";
 
@@ -22,14 +22,14 @@ mount(
     <Container as="main" id="contenido" tabIndex={-1}>
       <PageHeader eyebrow="Desarrollo web · Buenos Aires" title="Webs que se entienden y funcionan para todas las personas" lead="Diseño y programo sitios y aplicaciones, de la primera idea a la publicación." />
       <Stack gap={6}>
-        <Stack direction="row" gap={3}>
+        <ButtonGroup>
           <LinkButton href="#contacto" variant="primary" size="lg">
             Pedir presupuesto
           </LinkButton>
           <LinkButton href="#servicios" variant="ghost" iconEnd={<ArrowRightIcon />}>
             Ver servicios
           </LinkButton>
-        </Stack>
+        </ButtonGroup>
         <TagList label="Tecnologías" items={["React", "TypeScript", "Node.js", "PostgreSQL"]} />
         <Stack as="ul" direction="row" gap={5} aria-label="Redes">
           <li>

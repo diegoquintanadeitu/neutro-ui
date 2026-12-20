@@ -1,4 +1,4 @@
-import { Badge, Card, CardHeader, CodeBlock, Grid, Link, LinkButton, PageHeader, Section, Stack, Table } from "../src";
+import { Badge, ButtonGroup, Card, CardHeader, CodeBlock, Grid, Link, LinkButton, PageHeader, Section, Stack, Table } from "../src";
 import { ArrowRightIcon } from "../src/icons";
 import { ENTRIES } from "./entries";
 
@@ -28,13 +28,13 @@ export function Intro() {
         title="Las piezas para construir cualquier web, ya resueltas y probadas"
         lead={`neutro-ui trae ${count} componentes accesibles: botones, formularios, menús, tablas, avisos y páginas enteras. Vos ponés el contenido y la lógica de tu producto.`}
       />
-      <Stack direction="row" gap={3}>
+      <ButtonGroup>
         <LinkButton href="#como-usarla" variant="primary" iconEnd={<ArrowRightIcon />}>
           Cómo usarla
         </LinkButton>
         <LinkButton href="/ejemplo-web.html">Ver una web de ejemplo</LinkButton>
         <LinkButton href="/ejemplo-panel.html">Ver un panel de ejemplo</LinkButton>
-      </Stack>
+      </ButtonGroup>
 
       <Section id="que-es" title="Qué es y para qué sirve" lead="Lo difícil de una interfaz no es dibujar un botón: es que funcione con teclado, con lector de pantalla, en el celular, en oscuro y cuando algo falla. Eso ya viene hecho.">
         <Stack gap={5}>

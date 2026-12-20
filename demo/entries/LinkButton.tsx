@@ -1,10 +1,10 @@
-import { LinkButton, Stack } from "../../src";
+import { ButtonGroup, LinkButton } from "../../src";
 import { ArrowRightIcon, WhatsAppIcon } from "../../src/icons";
 import type { Entry } from "../entries";
 
 function Example1() {
   return (
-    <Stack direction="row" gap={3}>
+    <ButtonGroup>
       <LinkButton href="#linkbutton" variant="primary">
         Crear cuenta
       </LinkButton>
@@ -12,20 +12,20 @@ function Example1() {
       <LinkButton href="#linkbutton" variant="ghost">
         Ya tengo cuenta
       </LinkButton>
-    </Stack>
+    </ButtonGroup>
   );
 }
 
 function Example2() {
   return (
-    <Stack direction="row" gap={3}>
+    <ButtonGroup>
       <LinkButton href="#linkbutton" iconEnd={<ArrowRightIcon />}>
         Ver todos los productos
       </LinkButton>
       <LinkButton href="https://wa.me/" external icon={<WhatsAppIcon />}>
         Consultar por WhatsApp
       </LinkButton>
-    </Stack>
+    </ButtonGroup>
   );
 }
 
