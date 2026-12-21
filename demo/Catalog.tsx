@@ -6,6 +6,7 @@ import { GitHubIcon } from "../src/icons";
 const REPO = "https://github.com/diegoquintanadeitu/neutro-ui";
 import { entryId, GROUPS } from "./entries";
 import { INTRO, Intro } from "./Intro";
+import { Logo } from "./Logo";
 
 /** Los enlaces de los ejemplos se ven y se tocan como los de verdad, pero no te sacan de donde estás leyendo. */
 const stayHere = (e: MouseEvent<HTMLElement>) => {
@@ -23,7 +24,12 @@ export function Catalog() {
       <SkipLink />
       <NavBar
         sticky
-        brand="neutro-ui"
+        brand={
+          <>
+            <Logo />
+            neutro-ui
+          </>
+        }
         items={[
           { href: "/", label: "Componentes", current: true },
           { href: "/ejemplo-web.html", label: "Ejemplo: web" },
@@ -62,7 +68,12 @@ export function Catalog() {
         </main>
       </SidebarLayout>
       <Footer
-        brand="neutro-ui"
+        brand={
+          <>
+            <Logo spaced />
+            neutro-ui
+          </>
+        }
         description="Design system de React, accesible y sin marca."
         groups={[
           {

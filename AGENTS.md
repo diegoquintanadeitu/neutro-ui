@@ -50,4 +50,8 @@ humano sobre los textos. Antes de una versión mayor se revisa a mano.
 
 ## Versiones
 
-SemVer. Cambiar o sacar una prop, un token, una clase o un `data-*` es un cambio mayor.
+SemVer. Cambiar o sacar una prop, un token, una clase o un `data-*` es un cambio mayor. Mientras la versión empiece con 0, un cambio mayor sube el
+segundo número. Todo cambio que llega al paquete o al catálogo se anota en `CHANGELOG.md`, en "Sin publicar"; al
+publicar, esa sección pasa a llevar el número y la fecha.
+
+El logo es del catálogo y del README, nunca de la librería. Sale de `scripts/logo.mjs`: se cambia ahí y se regenera.

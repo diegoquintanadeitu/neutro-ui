@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/logo-oscuro.svg" />
+  <img src="public/logo-claro.svg" alt="" width="64" height="64" />
+</picture>
+
 # neutro-ui
 
 **Las piezas para construir cualquier web, ya resueltas y probadas.** Componentes accesibles de React para sitios,
