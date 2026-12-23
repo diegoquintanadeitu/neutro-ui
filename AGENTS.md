@@ -54,4 +54,8 @@ SemVer. Cambiar o sacar una prop, un token, una clase o un `data-*` es un cambio
 segundo número. Todo cambio que llega al paquete o al catálogo se anota en `CHANGELOG.md`, en "Sin publicar"; al
 publicar, esa sección pasa a llevar el número y la fecha.
 
+Publica `.github/workflows/publish.yml` cuando llega a `main` una versión que no está en npm. Subir el número en
+`package.json` es la decisión de publicar, y no tiene vuelta atrás: se hace solo cuando la persona lo pide. Sin
+cambiar el número, un push a `main` actualiza el catálogo y no npm.
+
 El logo es del catálogo y del README, nunca de la librería. Sale de `scripts/logo.mjs`: se cambia ahí y se regenera.
