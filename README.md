@@ -8,7 +8,7 @@
 **Las piezas para construir cualquier web, ya resueltas y probadas.** Componentes accesibles de React para sitios,
 tiendas, paneles y aplicaciones: vos ponés el contenido y la lógica de tu producto.
 
-**Catálogo con todos los componentes y dos páginas de ejemplo:** https://neutro-ui.diegoquintana.ar
+**Catálogo con todos los componentes y dos páginas de ejemplo:** https://neutro-ui.diegoquintana.ar/
 
 - **Para qué sirve:** que cada proyecto no tenga que rehacer, ni volver a probar, los mismos botones, formularios, menús,
   ventanas y avisos. Funcionan con teclado y lector de pantalla, en celular, en claro y en oscuro.
