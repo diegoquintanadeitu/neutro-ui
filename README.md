@@ -11,7 +11,7 @@ tiendas, paneles y aplicaciones: vos ponés el contenido y la lógica de tu prod
 **Catálogo con todos los componentes y dos páginas de ejemplo:** https://neutro-ui.diegoquintana.ar/
 
 - **Para qué sirve:** que cada proyecto no tenga que rehacer, ni volver a probar, los mismos botones, formularios, menús,
-  ventanas y avisos. Funcionan con teclado y lector de pantalla, en celular, en claro y en oscuro.
+  ventanas y avisos. Están hechos para teclado y lector de pantalla, para celular, y en claro y oscuro.
 - **Es pública y gratuita**, con licencia MIT: se puede usar, copiar y modificar, también en proyectos comerciales.
 - **Viene con estilos** neutros, los del sistema. Con unas pocas variables de CSS toma la identidad de tu marca.
 - **Está hecha según estándares:** WCAG 2.2 nivel AA, los patrones de WAI-ARIA (APG), HTML nativo antes que JavaScript y

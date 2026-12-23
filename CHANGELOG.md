@@ -6,8 +6,15 @@ algo sube el segundo número (0.1 → 0.2).
 
 ## Sin publicar
 
+Nada por ahora.
+
+## 0.1.1 · 2026-12-23
+
+Los componentes no cambian.
+
 - Logo de neutro-ui, favicon e ícono para la pantalla de inicio del celular, en el catálogo y en el README.
 - El catálogo está publicado en https://neutro-ui.diegoquintana.ar/, que pasa a ser la página del paquete.
+- El catálogo se puede encontrar en los buscadores.
 
 ## 0.1.0 · 2026-12-20
 
