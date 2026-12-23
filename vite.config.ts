@@ -5,6 +5,8 @@ import { defineConfig } from "vitest/config";
 // `vite build` arma la librería; `vite build --mode demo`, la página de demostración.
 export default defineConfig(({ mode }) => ({
   plugins: [react()],
+  // Puerto propio, para no chocar con otros proyectos. Si está ocupado avisa, en vez de pasar a otro sin decirlo.
+  server: { port: 5190, strictPort: true },
   build:
     mode === "demo"
       ? { outDir: "dist-demo", rollupOptions: { input: ["index.html", "ejemplo-web.html", "ejemplo-panel.html"] } }

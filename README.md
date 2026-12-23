@@ -87,6 +87,8 @@ Las reglas y la lista de lo que tiene que cumplir están en [AGENTS.md](AGENTS.m
 npm run dev
 ```
 
+Abre el catálogo en http://localhost:5190.
+
 | Comando | Qué hace |
 |---|---|
 | `npm run validate` | Lint con reglas de accesibilidad, tests, build y validación del paquete |
