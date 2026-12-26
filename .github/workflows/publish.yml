@@ -1,6 +1,6 @@
 # Publica en npm al llegar a main, solo si la versión de package.json todavía no está publicada.
 # Sin claves: npm reconoce a este repo y a este archivo ("trusted publishing"). Si se renombra, hay que
-# volver a vincularlo en npmjs.com → neutro-ui → Settings → Trusted publishing.
+# volver a vincularlo en npmjs.com → neutro-ui → Settings → Trusted publishing (con el entorno `npm`).
 name: Publicar
 on:
   push:
@@ -29,6 +29,8 @@ jobs:
     needs: version
     if: needs.version.outputs.nueva == 'true'
     runs-on: ubuntu-latest
+    # Se detiene acá hasta que se apruebe a mano en GitHub (Settings → Environments → npm → Required reviewers).
+    environment: npm
     permissions:
       contents: read
       id-token: write
