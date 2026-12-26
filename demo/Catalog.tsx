@@ -1,17 +1,13 @@
 import { useEffect } from "react";
-import type { MouseEvent } from "react";
-import { CodeBlock, Footer, Heading, LinkButton, NavBar, SchemeToggle, Section, SidebarLayout, SideNav, SkipLink, Stack } from "../src";
+import { CodeBlock, Footer, LinkButton, NavBar, SchemeToggle, Section, SidebarLayout, SideNav, SkipLink, Stack } from "../src";
 import { GitHubIcon } from "../src/icons";
 
 const REPO = "https://github.com/diegoquintanadeitu/neutro-ui";
 import { entryId, GROUPS } from "./entries";
+import { ExampleBlock } from "./ExampleBlock";
 import { INTRO, Intro } from "./Intro";
 import { Logo } from "./Logo";
-
-/** Los enlaces de los ejemplos se ven y se tocan como los de verdad, pero no te sacan de donde estás leyendo. */
-const stayHere = (e: MouseEvent<HTMLElement>) => {
-  if ((e.target as Element).closest("a")) e.preventDefault();
-};
+import { Motion } from "./Motion";
 
 /** El catálogo está hecho con la propia librería, sin CSS aparte. */
 export function Catalog() {
@@ -40,6 +36,7 @@ export function Catalog() {
       <SidebarLayout sidebar={<SideNav label="Índice" groups={[INTRO, ...GROUPS.map((g) => ({ title: g.title, items: g.entries.map((e) => ({ href: `#${entryId(e.name)}`, label: e.name })) }))]} />}>
         <main id="contenido" tabIndex={-1}>
           <Intro />
+          <Motion />
           {GROUPS.flatMap((g) => g.entries).map(({ name, also, builtWith, description, code, examples }) => (
             <Section key={name} id={entryId(name)} title={name} lead={description}>
               <Stack gap={6}>
@@ -54,12 +51,9 @@ export function Catalog() {
                   </p>
                 )}
                 {examples.map(({ title, Example }) => (
-                  <Stack key={title} gap={3} onClick={stayHere}>
-                    <Heading level={3} size="sm">
-                      {title}
-                    </Heading>
+                  <ExampleBlock key={title} title={title}>
                     <Example />
-                  </Stack>
+                  </ExampleBlock>
                 ))}
                 <CodeBlock label={`Código de ${name}`}>{code}</CodeBlock>
               </Stack>

@@ -8,6 +8,7 @@ export const INTRO = {
     { href: "#que-es", label: "Qué es" },
     { href: "#como-usarla", label: "Cómo usarla" },
     { href: "#estandares", label: "Estándares" },
+    { href: "#animaciones", label: "Animaciones" },
   ],
 };
 

@@ -4,6 +4,11 @@ Cada versión publicada en npm, de la más nueva a la más vieja. Lo que todaví
 Sigue [versionado semántico](https://semver.org/lang/es/): mientras la versión empiece con 0, un cambio que rompe
 algo sube el segundo número (0.1 → 0.2).
 
+## Sin publicar
+
+- `Card` dentro de `Reveal`: en una grilla, todas miden lo mismo.
+- Catálogo: sección "Animaciones" con todas juntas, y los ejemplos de `Reveal` se pueden volver a ver con un botón.
+
 ## 0.1.2 · 2026-12-26
 
 Movimiento al navegar. Como todo lo que se mueve, solo corre si la persona no pidió menos movimiento.

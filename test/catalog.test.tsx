@@ -52,4 +52,15 @@ describe("catálogo", () => {
     expect(examples.filter((a) => fireEvent.click(a)).map((a) => a.textContent)).toEqual([]);
     expect(fireEvent.click(within(screen.getByRole("navigation", { name: "Índice" })).getByRole("link", { name: "Card" }))).toBe(true);
   });
+
+  it("lo que entra una sola vez se puede volver a ver, sin perder el foco del botón", () => {
+    const { Example } = ENTRIES.find((e) => e.name === "Reveal")!.examples[0];
+    render(<Example />);
+    const before = screen.getByText("Desde abajo");
+    const button = screen.getByRole("button", { name: "Ver las tres entradas" });
+    button.focus();
+    fireEvent.click(button);
+    expect(screen.getByText("Desde abajo")).not.toBe(before);
+    expect(document.activeElement).toBe(button);
+  });
 });

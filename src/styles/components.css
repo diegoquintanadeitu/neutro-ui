@@ -319,6 +319,11 @@
 .nu-card > :is(.nu-btn, .nu-btn-group, .nu-stack:has(> .nu-btn)):last-child:not(:first-child) {
   margin-top: auto;
 }
+/* Dentro de un Reveal, la celda de la grilla es el Reveal: la tarjeta la llena para medir lo mismo que sus vecinas. */
+.nu-grid > .nu-reveal > .nu-card:only-child {
+  box-sizing: border-box;
+  height: 100%;
+}
 .nu-card-header {
   display: grid;
   gap: var(--nu-space-2);

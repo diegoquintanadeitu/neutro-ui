@@ -58,7 +58,8 @@ import "neutro-ui/styles.css";
 import { DownloadIcon } from "neutro-ui/icons";
 ```
 
-Las animaciones vienen incluidas y solo corren si la persona no pidió menos movimiento.
+Las animaciones vienen incluidas y solo corren si la persona no pidió menos movimiento. Se ven todas juntas en
+[el catálogo](https://neutro-ui.diegoquintana.ar/#animaciones).
 
 En el catálogo hay dos páginas completas armadas sin CSS propio: una web de presentación y un panel.
 
