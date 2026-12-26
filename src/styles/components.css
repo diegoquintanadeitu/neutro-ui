@@ -1061,6 +1061,15 @@ textarea.nu-input {
   align-items: center;
   min-height: var(--nu-target);
 }
+/* En el celular, una columna. Los botones con texto ocupan el ancho; los que son solo un ícono siguen en fila. */
+@media (max-width: 47.99rem) {
+  .nu-footer .nu-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nu-footer .nu-stack > .nu-btn:not([data-icon-only]) {
+    flex-basis: 100%;
+  }
+}
 
 /* ── Switch, Slider y FileField ── */
 .nu-choice .nu-switch {

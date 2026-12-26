@@ -6,6 +6,7 @@ algo sube el segundo número (0.1 → 0.2).
 
 ## Sin publicar
 
+- `Footer`: en el celular va en una sola columna y sus botones con texto ocupan el ancho.
 - `Card` dentro de `Reveal`: en una grilla, todas miden lo mismo.
 - Catálogo: sección "Animaciones" con todas juntas, y los ejemplos de `Reveal` se pueden volver a ver con un botón.
 - Catálogo: el pie dice quién lo creó, con enlace a su página.
