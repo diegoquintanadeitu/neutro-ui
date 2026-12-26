@@ -5,6 +5,8 @@ name: Publicar
 on:
   push:
     branches: [main]
+  # Botón "Run workflow" en GitHub → Actions → Publicar, por si hay que volver a lanzarla. Lo ve solo quien puede escribir.
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:

@@ -55,7 +55,7 @@ segundo número. Todo cambio que llega al paquete o al catálogo se anota en `CH
 publicar, esa sección pasa a llevar el número y la fecha.
 
 Publica `.github/workflows/publish.yml` cuando llega a `main` una versión que no está en npm, después de que el dueño
-lo aprueba en GitHub (entorno `npm`). Subir el número en
+lo aprueba en GitHub (entorno `npm`). Si hay que volver a lanzarla: Actions → Publicar → Run workflow. Subir el número en
 `package.json` es la decisión de publicar, y no tiene vuelta atrás: se hace solo cuando la persona lo pide. Sin
 cambiar el número, un push a `main` actualiza el catálogo y no npm.
 
