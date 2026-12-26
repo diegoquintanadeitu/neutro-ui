@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { CodeBlock, Footer, LinkButton, NavBar, SchemeToggle, Section, SidebarLayout, SideNav, SkipLink, Stack } from "../src";
+import { CodeBlock, Footer, Link, LinkButton, NavBar, SchemeToggle, Section, SidebarLayout, SideNav, SkipLink, Stack } from "../src";
 import { GitHubIcon } from "../src/icons";
 
 const REPO = "https://github.com/diegoquintanadeitu/neutro-ui";
@@ -81,8 +81,8 @@ export function Catalog() {
             title: "Proyecto",
             links: [
               { href: REPO, label: "Código fuente", external: true },
-              { href: `${REPO}/issues`, label: "Avisar un problema", external: true },
               { href: "https://www.npmjs.com/package/neutro-ui", label: "Paquete en npm", external: true },
+              { href: `${REPO}/issues`, label: "Avisar un problema", external: true },
             ],
           },
           { title: "Referencias", links: [{ href: "https://www.w3.org/TR/WCAG22/", label: "WCAG 2.2", external: true }] },
@@ -92,7 +92,15 @@ export function Catalog() {
             Código en GitHub
           </LinkButton>
         }
-        legal="Licencia MIT"
+        legal={
+          <>
+            Creado por{" "}
+            <Link href="https://diegoquintana.ar" external>
+              Diego Quintana
+            </Link>{" "}
+            · Licencia MIT
+          </>
+        }
       />
     </>
   );

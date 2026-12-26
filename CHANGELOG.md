@@ -8,6 +8,7 @@ algo sube el segundo número (0.1 → 0.2).
 
 - `Card` dentro de `Reveal`: en una grilla, todas miden lo mismo.
 - Catálogo: sección "Animaciones" con todas juntas, y los ejemplos de `Reveal` se pueden volver a ver con un botón.
+- Catálogo: el pie dice quién lo creó, con enlace a su página.
 
 ## 0.1.2 · 2026-12-26
 
