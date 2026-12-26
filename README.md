@@ -51,7 +51,7 @@ import "neutro-ui/styles.css";
 - **Avisos y espera:** `Alert` · `ToastProvider` y `useToast` · `Dialog` · `ConfirmDialog` · `Drawer` · `Tooltip` ·
   `EmptyState` · `Loading` · `Progress` · `Skeleton`
 - **Navegación:** `NavBar` · `BackBar` · `SideNav` · `Breadcrumbs` · `Pagination` · `Stepper` · `Footer` · `SkipLink`
-- **Otros:** `SchemeToggle` · `VisuallyHidden`
+- **Otros:** `Reveal` · `SchemeToggle` · `VisuallyHidden`
 - **Íconos**, en `neutro-ui/icons`, uno por export; con `Icon` se arman los propios:
 
 ```tsx

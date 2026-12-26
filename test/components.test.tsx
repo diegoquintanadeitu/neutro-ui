@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import type { FormEvent } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { Accordion, Alert, Badge, Button, Card, CardHeader, Link, LinkButton, NavBar, SCHEME_KEY, SchemeToggle, Section, SkipLink, TagList, TextField, Timeline, TimelineItem } from "../src";
+import { Accordion, Alert, Badge, Button, Card, CardHeader, Link, LinkButton, NavBar, Reveal, SCHEME_KEY, SchemeToggle, Section, SkipLink, TagList, TextField, Timeline, TimelineItem } from "../src";
 
 beforeEach(() => {
   localStorage.clear();
@@ -205,5 +205,43 @@ describe("Estructura", () => {
   it("SkipLink apunta al contenido", () => {
     render(<SkipLink />);
     expect(screen.getByRole("link", { name: "Saltar al contenido" }).getAttribute("href")).toBe("#contenido");
+  });
+});
+
+describe("Reveal", () => {
+  /** Simula la posición del elemento y deja a mano el aviso de que apareció. */
+  const setup = (top: number) => {
+    let see: (isIntersecting: boolean) => void = () => {};
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(callback: (entries: { isIntersecting: boolean }[]) => void) {
+        see = (isIntersecting) => callback([{ isIntersecting }]);
+      }
+      observe() {}
+      disconnect() {}
+    });
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue({ top } as DOMRect);
+    render(<Reveal as="section" aria-label="Precios">Desde $6.000</Reveal>);
+    return { el: screen.getByRole("region", { name: "Precios" }), see: (v: boolean) => see(v) };
+  };
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("lo que está más abajo espera a que se lo vea y no vuelve a esconderse", () => {
+    const { el, see } = setup(5000);
+    expect(el.hasAttribute("data-waiting")).toBe(true);
+    see(false);
+    expect(el.hasAttribute("data-waiting")).toBe(true);
+    see(true);
+    expect(el.hasAttribute("data-waiting")).toBe(false);
+  });
+
+  it("lo que ya está en pantalla no espera", () => {
+    expect(setup(100).el.hasAttribute("data-waiting")).toBe(false);
+  });
+
+  it("desde el servidor sale a la vista, sin esperar a JavaScript", () => {
+    expect(renderToString(<Reveal order={2}>Hola</Reveal>)).not.toContain("data-waiting");
   });
 });

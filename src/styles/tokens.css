@@ -84,6 +84,9 @@
   /* Movimiento: corto y funcional. Solo corre si la persona no pidió menos movimiento. */
   --nu-duration-fast: 0.15s;
   --nu-duration-base: 0.25s;
+  /* Lo que entra al recorrer la página, y la espera entre uno y otro. */
+  --nu-duration-slow: 0.5s;
+  --nu-stagger: 0.08s;
   --nu-ease: cubic-bezier(0.2, 0, 0, 1);
 
   /* Accesibilidad: tamaño táctil y anillo de foco */

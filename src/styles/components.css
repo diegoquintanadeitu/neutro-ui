@@ -1622,6 +1622,30 @@ div.nu-divider::after {
       translate: 2rem 0;
     }
   }
+  /* Lo que entra al recorrer la página. Mientras espera no se ve, salvo al imprimir. */
+  .nu-reveal {
+    animation: nu-reveal var(--nu-duration-slow) var(--nu-ease) calc(var(--reveal-order, 0) * var(--nu-stagger)) backwards;
+  }
+  .nu-reveal[data-from="start"] {
+    animation-name: nu-reveal-start;
+  }
+  .nu-reveal[data-from="near"] {
+    animation-name: nu-reveal-near;
+  }
+  @media screen {
+    .nu-reveal[data-waiting] {
+      animation: none;
+      opacity: 0;
+    }
+  }
+  /* Los enlaces a una sección de la misma página se deslizan hasta ella. */
+  :root:has(.nu-root) {
+    scroll-behavior: smooth;
+  }
+  /* Entre páginas del mismo sitio, un fundido. Para sacarlo: @view-transition { navigation: none; } */
+  @view-transition {
+    navigation: auto;
+  }
   /* Menú del celular: entra y sale deslizando. `display` espera a que termine. */
   @media (max-width: 47.99rem) {
     .nu-nav ul {
@@ -1669,6 +1693,24 @@ div.nu-divider::after {
   from {
     opacity: 0;
     translate: 0 -0.25rem;
+  }
+}
+@keyframes nu-reveal {
+  from {
+    opacity: 0;
+    translate: 0 var(--nu-space-7);
+  }
+}
+@keyframes nu-reveal-start {
+  from {
+    opacity: 0;
+    translate: calc(var(--nu-space-7) * -1) 0;
+  }
+}
+@keyframes nu-reveal-near {
+  from {
+    opacity: 0;
+    scale: 0.92;
   }
 }
 @keyframes nu-countdown {

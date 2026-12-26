@@ -31,6 +31,8 @@ export { Container, Grid, Stack } from "./components/layout.js";
 export type { ContainerProps, GridProps, Space, StackProps } from "./components/layout.js";
 export { Link } from "./components/Link.js";
 export type { LinkProps } from "./components/Link.js";
+export { Reveal } from "./components/Reveal.js";
+export type { RevealProps } from "./components/Reveal.js";
 export { applyScheme, currentScheme, SCHEME_KEY } from "./components/scheme.js";
 export type { Scheme } from "./components/scheme.js";
 export { SchemeToggle } from "./components/SchemeToggle.js";

@@ -6,7 +6,13 @@ algo sube el segundo número (0.1 → 0.2).
 
 ## Sin publicar
 
-Nada por ahora.
+Movimiento al navegar. Como todo lo que se mueve, solo corre si la persona no pidió menos movimiento.
+
+- `Reveal`: su contenido entra la primera vez que se lo ve, al cargar o al bajar por la página.
+- Los enlaces a una sección de la misma página se deslizan hasta ella.
+- Entre páginas del mismo sitio hay un fundido, en los navegadores que lo soportan. Se saca con
+  `@view-transition { navigation: none; }`.
+- Tokens nuevos: `--nu-duration-slow` y `--nu-stagger`.
 
 ## 0.1.1 · 2026-12-23
 
